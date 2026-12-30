@@ -2720,59 +2720,10 @@ body ::selection { background: var(--accent); color: var(--bg); }
     position: relative;
     border-top: none;
 }
-.hero-grid {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 64px;
-    align-items: center;
-}
 @media (max-width: 900px) {
-    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
     .hero { padding: 80px 0 56px; }
 }
-.hero-side {
-    display: flex;
-    justify-content: flex-end;
-}
-@media (max-width: 900px) {
-    .hero-side { justify-content: flex-start; }
-}
-.photo-frame {
-    width: 100%;
-    max-width: 240px;
-    aspect-ratio: 4 / 5;
-    background: var(--bg-2);
-    border: 1px solid var(--rule);
-    position: relative;
-    overflow: hidden;
-}
-.photo-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    filter: saturate(0.85) contrast(1.02);
-}
-.photo-frame::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, transparent 60%, color-mix(in oklab, var(--bg) 30%, transparent) 100%);
-    pointer-events: none;
-}
-@media (max-width: 900px) {
-    .photo-frame { max-width: 200px; }
-}
 .hero-index { margin-bottom: 24px; }
-.hero-headline {
-    font-family: var(--display);
-    font-weight: 500;
-    font-size: clamp(48px, 8vw, 116px);
-    line-height: 0.95;
-    letter-spacing: -0.035em;
-    margin: 0 0 32px;
-    color: var(--ink);
-}
 .hero-period { color: var(--accent); }
 .hero-meta-text {
     font-size: 17px;
@@ -2782,13 +2733,6 @@ body ::selection { background: var(--accent); color: var(--bg); }
     margin: 0;
 }
 .hero-meta-text strong { color: var(--ink); font-weight: 600; }
-
-.hero-side {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-}
-/* (legacy .photo-frame block superseded by editorial photo-frame above) */
 
 /* ===========================
    Editorial — Footer

@@ -17,11 +17,23 @@
   \resumeSubHeadingListStart
     \resumeSubheading
       {Bilkent Üniversitesi}{Ankara, Türkiye}
-      {Bilgisayar Mühendisliği Lisans}{Eylül 2023 -- Devam ediyor}
+      {Bilgisayar Mühendisliği Lisans}{Eylül 2023 -- Haziran 2027 (beklenen)}
   \resumeSubHeadingListEnd
 %-----------EXPERIENCE-----------------
 \section{Deneyim}
   \resumeSubHeadingListStart
+
+    \resumeSubheading
+  {Alkan Biyoenformatik ve Hesaplamalı Genomik Laboratuvarı}{Ankara, Türkiye}
+  {Lisans Gönüllü Araştırmacı}{Şubat 2026 - Devam ediyor}
+  \resumeItemListStart
+      \resumeItem{CuCLARK GPU \& CUDA Modernizasyonu}
+        {CuCLARK'ı (GPU tabanlı metagenomik sınıflandırıcı, orijinali CUDA 7.5 / tek mimari) forkladım ve modernize ettim; \textbf{CUDA 11.8}'e yükselttim ve \textbf{11} GPU mimarisi (Kepler \texttt{sm\_35}'ten Hopper \texttt{sm\_90}'a; K80, V100, A100, RTX 30xx/40xx, H100) için destek ekledim.}
+      \resumeItem{Build Sistemi \& Konteynerleştirme}
+        {Eski \texttt{install.sh} betiğini \textbf{CMake 3.20} tabanlı bir build (C++17, CUDA C++14, isteğe bağlı OpenMP) ile değiştirdim ve \texttt{alkanlab/rica\_s\_id\_cuclark} olarak yayımlanan bir \texttt{Dockerfile} yazdım; orijinal betikleri saran \textbf{6} alt komutlu birleşik bir CLI ekledim.}
+      \resumeItem{Toplu Sınıflandırma İşlem Hattı}
+        {Küçük girdilerde tekrarlanan okuma (read) atamalarına yol açan bir bayt-ofset batch hatasını teşhis ettim; devam ettirme, çökme sonrası kara liste ve ilerleme takibi içeren bir liste modu işlem hattı kurarak \textbf{3000+} FASTA dosyasını tek bir veritabanı yüklemesinde sınıflandırdım.}
+    \resumeItemListEnd
 
     \resumeSubheading
   {JotForm}{Ankara, Türkiye}
@@ -31,18 +43,6 @@
         {Sürükle-bırak bir e-posta oluşturucu (\textbf{React 18}, \textbf{TypeScript}, \textbf{Redux}) için eklenti-sözleşmesi (plugin-contract) mimarisi tasarladım; \textbf{20} içerik bloğu türü canvas, panel, önizleme ve dışa aktarıcı boyunca tek bir tipli arayüzü paylaşıyor, böylece yeni bloklar mevcut tüketicilerin \textbf{hiçbirine} dokunmayı gerektirmedi.}
       \resumeItem{Toplu Gönderim Hattı}
         {Asenkron bir toplu e-posta hattı (PHP, MySQL, Redis) geliştirdim; parçalı SMTP oturumlarıyla (\textbf{25} alıcı/grup) teslimat yapan bir cron worker ve takılı kalan gruplar için \textbf{900 sn} zaman aşımına dayalı geri alma (reclaim) mekanizması ekledim.}
-    \resumeItemListEnd
-
-    \resumeSubheading
-  {Alkan Biyoenformatik ve Hesaplamalı Genomik Laboratuvarı}{Ankara, Türkiye}
-  {Lisans Gönüllü Araştırmacı}{Şubat 2026 - Devam ediyor}
-  \resumeItemListStart
-      \resumeItem{CuCLARK GPU \& CUDA Modernizasyonu}
-        {CuCLARK'ı (GPU tabanlı metagenomik sınıflandırıcı, orijinali CUDA 7.5 / tek mimari) forkladım ve modernize ettim; \textbf{CUDA 11.8}'e yükselttim ve \textbf{10} GPU neslini (Kepler \texttt{sm\_35}'ten Hopper \texttt{sm\_90}'a; K80, V100, A100, RTX 30xx/40xx, H100) kapsayan çoklu mimari desteği ekledim.}
-      \resumeItem{Build Sistemi \& Konteynerleştirme}
-        {Eski \texttt{install.sh} betiğini \textbf{CMake 3.20} tabanlı bir build (C++17, CUDA 14, isteğe bağlı OpenMP) ile değiştirdim ve \texttt{alkanlab/cuclark} olarak yayımlanan çok mimarili bir \texttt{Dockerfile} yazdım; orijinal betikleri saran \textbf{6} alt komutlu birleşik bir CLI ekledim.}
-      \resumeItem{Toplu Sınıflandırma İşlem Hattı}
-        {Küçük girdilerde tekrarlanan okuma (read) atamalarına yol açan bir bayt-ofset batch hatasını teşhis ettim; devam ettirme, çökme sonrası kara liste ve ilerleme takibi içeren bir liste modu işlem hattı kurarak \textbf{3000+} FASTA dosyasını tek bir veritabanı yüklemesinde sınıflandırdım.}
     \resumeItemListEnd
 
     \resumeSubheading
@@ -64,31 +64,29 @@
 \section{Projeler}
   \resumeSubHeadingListStart
 
+\resumeSubItem{Genie5 — Makalelerden Gen Düzenleyici Ağlar (beş kişilik bitirme tasarım projesi)}
+{Bilimsel makaleleri okuyup araştırma sorularını yönlü, kanıta dayalı bir gen düzenleyici ağ ile yanıtlayan bir sistem geliştiriyoruz. Platform ve web uygulamasına, hücre hattı ağlarına ve raporlara liderlik ediyorum. Danışman: Prof. Can Alkan.}
+
+\resumeSubItem{Rifinitore — Yapay Zeka ile Maç Anlatımı (tek kişilik, Microsoft $\times$ Premier League hackathonu)}
+{Futbol maçlarını simüle eden, önemli anları kodla bulan ve yapay zeka ajanlarına üç dilde açıklatan bir sistem geliştirdim (\textbf{Python}, \textbf{TypeScript}, \textbf{React}, \textbf{Azure}); bir doğrulayıcı her sayıyı gösterilmeden önce kontrol ediyor.}
+
 \resumeSubItem{osguide.org — Etkileşimli İşletim Sistemi Öğrenme Platformu}
-{Bilkent'in CS342 müfredatı etrafında yapılandırılmış etkileşimli bir platform geliştirdim (\textbf{React}, \textbf{TypeScript}, \textbf{Vite}).}
-\resumeItemListStart
-  \resumeItem{Kavramdan Simülatöre Katmanlar}
-    {Her konu için üç katmanlı bir öğrenme akışı tasarladım — kavram anlatımı, animasyon ve etkileşimli simülatör — zamanlama, bellek yönetimi ve senkronizasyon gibi temel işletim sistemi konularını kapsıyor.}
-\resumeItemListEnd
+{Bilkent'in CS342 müfredatını izleyen \textbf{21} bölümlük bir platform geliştirdim (\textbf{React}, \textbf{TypeScript}, \textbf{Vite}); her konuda anlatım, animasyon ve simülatör var.}
 
 \resumeSubItem{NutriApp — Yemek Öneri Platformu}
-{Amazon University Engagement Program kapsamında bir yemek planlama uygulamasının backend servislerini geliştirdim.}
-\resumeItemListStart
-  \resumeItem{Sunucusuz REST API'leri}
-    {AWS Lambda üzerinde \textbf{16} REST uç noktası geliştirdim; \textbf{People's Choice Award} kazandım, \textbf{7 takım arasında 1.} oldum.}
-\resumeItemListEnd
+{Bir yemek planlama uygulaması (Amazon University Engagement Program) için AWS Lambda'da \textbf{16} REST uç noktası geliştirdim; \textbf{People's Choice Award} kazandım (\textbf{7 takım arasında 1.}).}
 
   \resumeSubHeadingListEnd
 
 
 %-----------SKILLS-----------------
 \section{Yetkinlikler}
- \resumeSubHeadingListStart
+ \resumeSkillListStart
     \item{
-      \textbf{Programlama Dilleri}{: C++, TypeScript, JavaScript, PHP, Java}
+      \textbf{Programlama Dilleri}{: C++, Python, TypeScript, JavaScript, PHP, Java}
     }
     \item{
-      \textbf{Çerçeveler \& Araçlar}{: React, Redux, Node.js, AWS Lambda, CUDA, Docker, Git}
+      \textbf{Çerçeveler \& Araçlar}{: React, Redux, Node.js, AWS Lambda, Azure, CUDA, OpenMP, CMake, Docker, Linux, Git}
     }
     \item{
       \textbf{Veritabanları}{: MongoDB, DynamoDB, MySQL, Redis}

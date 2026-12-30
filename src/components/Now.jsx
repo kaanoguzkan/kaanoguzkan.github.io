@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 
 // Bump this whenever the "now" items in the i18n files change.
-const NOW_UPDATED = '2026-10-01';
+const NOW_UPDATED = '2026-12-31';
 
 function Now() {
   const { t, i18n } = useTranslation();

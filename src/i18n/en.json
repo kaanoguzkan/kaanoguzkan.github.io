@@ -19,12 +19,7 @@
   },
   "hero": {
     "name": "S. Kaan Oguzkan",
-    "indexLabel": "⌘ Index — 01 / Personal site · v.2026",
-    "headline": {
-      "line1": "Computing",
-      "line2": "for genomics",
-      "line3": "and learning"
-    },
+    "indexLabel": "⌘ Index — 01 / Personal site · v.{{year}}",
     "metaText": "Computer Engineering undergraduate at <strong>Bilkent University</strong> and research volunteer at <strong>Alkan Lab</strong>. I work on GPU software for DNA sequencing data and on evidence-backed maps of gene regulation, and I build tools that make computer science easier to learn.",
     "subtitle": "CS @ Bilkent | Undergrad Volunteer @ Alkan Lab",
     "tagline": "Computing for genomics and learning.",
@@ -40,7 +35,7 @@
   "about": {
     "title": "About",
     "paragraph1": "I'm a Computer Engineering undergraduate at <strong>Bilkent University</strong> (class of 2027) interested in computational biology, high-performance computing, and computer science education. I like work where careful engineering makes an analysis faster, more reproducible, or easier to understand.",
-    "paragraph2": "I volunteer as an undergraduate researcher at <strong>Alkan Lab for Bioinformatics & Computational Genomics</strong>, led by Prof. Can Alkan, where I modernize CuCLARK, a GPU tool that identifies which organisms are present in a DNA sample, and build pipelines that run it over thousands of sequencing files. With four classmates, and under Prof. Alkan's supervision, I'm also building <strong>Genie5</strong>, our senior design project, which turns biomedical questions into evidence-backed maps of gene regulation. I also built <strong>OSGuide</strong>, a free interactive platform for learning operating systems. Earlier, I did software engineering at <strong>JotForm</strong> (internship) and <strong>Look & Cash</strong> (part-time).",
+    "paragraph2": "I volunteer as an undergraduate researcher at <strong>Alkan Lab for Bioinformatics & Computational Genomics</strong>, led by Prof. Can Alkan, where I modernize CuCLARK, a GPU tool that identifies which organisms are present in a DNA sample, and build pipelines that run it over thousands of sequencing files. With four classmates, and under Prof. Alkan's supervision, I'm also building <strong>Genie5</strong>, our senior design project, which turns biomedical questions into evidence-backed maps of gene regulation. I also built <strong>OSGuide</strong>, a free interactive platform for learning operating systems, and <strong>Rifinitore</strong>, which explains simulated football matches as they are played, for a Microsoft × Premier League hackathon. Earlier, I did software engineering at <strong>JotForm</strong> (internship) and <strong>Look & Cash</strong> (part-time).",
     "sidebar": {
       "basedLabel": "Based",
       "languagesLabel": "Languages",
@@ -81,13 +76,13 @@
         "bullets": [
           {
             "head": "CuCLARK GPU & CUDA Modernization",
-            "desc": "CuCLARK classifies DNA sequencing reads by the organism they most likely come from, using GPUs. I updated it from CUDA 7.5 to 11.8 so it builds and runs across ten NVIDIA GPU generations, from Kepler (K80) to Hopper (H100).",
-            "metrics": ["CUDA 7.5 → 11.8", "10 GPU generations", "K80 → H100"]
+            "desc": "CuCLARK classifies DNA sequencing reads by the organism they most likely come from, using GPUs. I updated it from CUDA 7.5 to 11.8 so it builds and runs across 11 NVIDIA GPU architectures, from Kepler (K80) to Hopper (H100).",
+            "metrics": ["CUDA 7.5 → 11.8", "11 GPU architectures", "K80 → H100"]
           },
           {
             "head": "Build System & Containerization",
-            "desc": "Replaced the legacy install script with a CMake build and published a multi-architecture Docker image (alkanlab/cuclark), so the tool can be built and run reproducibly without manual setup.",
-            "metrics": ["CMake 3.20", "C++17 / CUDA 14", "6-subcommand CLI"]
+            "desc": "Replaced the legacy install script with a CMake build and published a Docker image (alkanlab/rica_s_id_cuclark), so the tool can be built and run reproducibly without manual setup.",
+            "metrics": ["CMake 3.20", "C++17 / CUDA C++14", "6-subcommand CLI"]
           },
           {
             "head": "Batch Classification Pipeline",
@@ -191,9 +186,32 @@
         "screenshots": [],
         "tags": ["Bioinformatics", "Gene Regulation", "Knowledge Graphs", "Multi-Agent Systems"],
         "github": "",
-        "linkText": "Project reports will be published on the project website.",
+        "linkText": "The project reports are on the project website.",
         "demo": "https://twin-pathways.github.io",
         "demoLabel": "Project website",
+        "image": ""
+      },
+      {
+        "online": true,
+        "year": "2026",
+        "name": "Rifinitore",
+        "slug": "rifinitore",
+        "label": "Microsoft × Premier League — Inside the Game Hackathon",
+        "description": "A live football match explainer, built solo for the Microsoft × Premier League hackathon. Code finds the key moments in a simulated match, AI agents explain why they matter to an analyst or a casual fan, and a verifier checks every number before it reaches the screen.",
+        "detailedDescription": "Rifinitore, named after the player who makes the final pass, turns synthetic match events into explanations that appear on screen while the match is played. Code computes the statistics and detects the key moments; a team of AI agents explains why each one matters, in English, Spanish or Turkish, for an analyst or a casual fan. A verifier written in code checks every number, player and club against the evidence, and text that still fails after one repair is replaced by a template. Viewers can also ask the match questions, which are answered only from what has happened so far. All data is synthetic. I designed and built it alone in October 2026 for the Microsoft × Premier League Inside the Game hackathon. The live service ran on Azure during judging; the portfolio version replays three recorded matches.",
+        "highlights": [
+          "Solo project: simulator, analytics, AI agents, web app and Azure deployment",
+          "Every number, player and club in the text is checked by code against the evidence",
+          "Explanations for analysts and casual fans in English, Spanish and Turkish",
+          "Questions about the match are answered only from what has happened so far",
+          "Event-driven pipeline on Azure Container Apps, Functions, Event Grid and SignalR"
+        ],
+        "screenshots": [],
+        "tags": ["Python", "TypeScript", "React", "Azure", "Multi-Agent Systems"],
+        "github": "https://github.com/kaanoguzkan/insidethegamehackathon",
+        "linkText": "View on GitHub",
+        "demo": "https://kaanoguzkan.com/insidethegamehackathon/",
+        "demoLabel": "Open the demo",
         "image": ""
       },
       {
@@ -295,10 +313,10 @@
   "skills": {
     "title": "Skills",
     "categories": [
-      { "name": "Languages", "icon": "code", "items": ["C++", "Java", "TypeScript", "JavaScript"] },
+      { "name": "Languages", "icon": "code", "items": ["C++", "Python", "TypeScript", "JavaScript", "PHP", "Java"] },
       { "name": "High-Performance Computing", "icon": "server", "items": ["CUDA", "OpenMP", "CMake", "Linux", "Docker"] },
       { "name": "Databases", "icon": "database", "items": ["MongoDB", "DynamoDB", "MySQL", "Redis"] },
-      { "name": "Web Development", "icon": "code", "items": ["React", "Node.js", "AWS Lambda", "REST APIs"] },
+      { "name": "Web Development", "icon": "code", "items": ["React", "Redux", "Node.js", "AWS Lambda", "Azure", "REST APIs"] },
       { "name": "Practices", "icon": "wrench", "items": ["Git", "GitHub", "OOP", "Software Design", "Reproducible Builds", "Project Management"] },
       { "name": "Other", "icon": "brain", "items": ["Educational Software", "Game Development"] }
     ]
@@ -400,16 +418,16 @@
   },
   "caseStudies": {
     "genie5": {
-      "role": "Team member, senior design project (team of five)",
+      "role": "Team of five; lead of the platform and web application, the cell-line networks and the reports",
       "context": "Statistical analysis of gene data can reveal that two genes are linked, but rarely which one regulates the other. Researchers usually settle this by hand-searching the literature, one gene pair at a time. Genie5 (GEne Network Inference from Evidence) automates that review as a CS491/CS492 senior design project at Bilkent University.",
       "approach": [
         {
-          "head": "Evidence from papers and databases",
-          "body": "Genie5 starts from a biomedical research question and collects evidence from scientific papers and curated biological databases. The example on the project website shows sources such as Europe PMC, NCBI Entrez and STRING."
+          "head": "Evidence from papers",
+          "body": "Genie5 starts from a biomedical research question, finds papers through PubTator3 and Europe PMC, and reads them with models that run on our own hardware. The results are compared with curated databases such as SIGNOR, OmniPath and CollecTRI."
         },
         {
           "head": "From undirected to directed",
-          "body": "Association databases such as STRING report that two genes are linked but carry no direction. Genie5, a multi-agent system, turns such undirected networks into directed, sourced knowledge graphs."
+          "body": "A link between two genes does not say which one acts on the other. Genie5 turns such undirected links into a directed network in which every link shows its source."
         },
         {
           "head": "Reconciling conflicting reports",
@@ -423,7 +441,7 @@
       "outcome": [
         "In progress: CS491/CS492 senior design project",
         "Supervised by Prof. Can Alkan",
-        "Reports to be published on the project website"
+        "Three reports published on the project website"
       ],
       "team": [
         "Sırrı Kaan Oğuzkan",
@@ -445,6 +463,41 @@
           "affiliation": "Case Center for Proteomics and Bioinformatics, Case Western Reserve University",
           "url": "https://case.edu/medicine/nutrition/about-us/faculty/gurkan-bebek"
         }
+      ]
+    },
+    "rifinitore": {
+      "role": "Solo project: design, engineering and deployment",
+      "context": "A scoreline does not say why a match turned. The Microsoft × Premier League Inside the Game hackathon (October 2026) asked for a system that turns synthetic match data into explanations people can follow. Rifinitore plays a simulated match and explains it minute by minute, for an analyst or a casual fan.",
+      "approach": [
+        {
+          "head": "A simulated match",
+          "body": "A simulator plays matches between fictional clubs and produces the events, plus the positions of the players and the ball five times a second. No real match data is used."
+        },
+        {
+          "head": "Code computes, models explain",
+          "body": "Speeds, pressing, expected goals, win probability and the key moments come from ordinary code. Language models only choose, explain and phrase."
+        },
+        {
+          "head": "A verifier in code",
+          "body": "Every number, player and club in a story is checked against the evidence. A story that fails is repaired once; if it fails again, a checked template is shown instead."
+        },
+        {
+          "head": "One match, different viewers",
+          "body": "The same moment is written for an analyst or a casual fan, in English, Spanish or Turkish."
+        },
+        {
+          "head": "Ask the match",
+          "body": "Viewers can ask questions in plain words. The answers use only what has happened so far in the match, so they cannot give away a later goal."
+        },
+        {
+          "head": "Running on Azure",
+          "body": "The live service used Azure Container Apps, Functions, Event Grid, Cosmos DB and SignalR. It ran while the entry was judged (27 October to 10 November 2026) and was then shut down to stop the cost."
+        }
+      ],
+      "outcome": [
+        "Submitted to the Microsoft × Premier League hackathon",
+        "Three recorded matches to replay in the browser",
+        "Code and documentation on GitHub"
       ]
     },
     "osguide": {
@@ -613,7 +666,7 @@
     "notFound": "Post not found."
   },
   "footer": {
-    "copyright": "© 2026 S. Kaan Oguzkan. All rights reserved.",
+    "copyright": "© {{year}} S. Kaan Oguzkan. All rights reserved.",
     "setIn": "Set in Space Grotesk, Inter & JetBrains Mono.",
     "lastUpdated": "Last updated",
     "quickLinks": "Quick Links",

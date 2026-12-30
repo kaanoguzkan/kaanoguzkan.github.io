@@ -17,11 +17,23 @@
   \resumeSubHeadingListStart
     \resumeSubheading
       {Bilkent University}{Ankara, Turkey}
-      {B.Sc. in Computer Engineering}{Sep 2023 -- Present}
+      {B.Sc. in Computer Engineering}{Sep 2023 -- June 2027 (expected)}
   \resumeSubHeadingListEnd
 %-----------EXPERIENCE-----------------
 \section{Experience}
   \resumeSubHeadingListStart
+
+    \resumeSubheading
+  {Alkan Lab for Bioinformatics and Computational Genomics}{Ankara, Turkey}
+  {Undergraduate Volunteer}{February 2026 - Present}
+  \resumeItemListStart
+      \resumeItem{CuCLARK GPU \& CUDA Modernization}
+        {Forked and modernized CuCLARK (GPU metagenomic classifier, originally CUDA 7.5 / single-arch); upgraded to \textbf{CUDA 11.8} with support for \textbf{11} GPU architectures (Kepler \texttt{sm\_35} through Hopper \texttt{sm\_90}, including K80, V100, A100, RTX 30xx/40xx, H100).}
+      \resumeItem{Build System \& Containerization}
+        {Replaced legacy \texttt{install.sh} with a \textbf{CMake 3.20} build (C++17, CUDA C++14, optional OpenMP) and authored a \texttt{Dockerfile} published as \texttt{alkanlab/rica\_s\_id\_cuclark}; added a unified CLI with \textbf{6} subcommands wrapping the original scripts.}
+      \resumeItem{Batch Classification Pipeline}
+        {Diagnosed a byte-offset batching bug causing duplicate read assignments on small inputs and built a list-mode pipeline with resume, crash-recovery blacklist, and progress monitoring to classify \textbf{3000+} FASTA files in a single DB load.}
+    \resumeItemListEnd
 
     \resumeSubheading
   {JotForm}{Ankara, Turkey}
@@ -31,18 +43,6 @@
         {Designed a plugin-contract architecture for a drag-and-drop email builder (\textbf{React 18}, \textbf{TypeScript}, \textbf{Redux}) where \textbf{20} content-block types share one typed interface across the canvas, panel, preview, and exporter, so new blocks required touching \textbf{zero} existing consumers.}
       \resumeItem{Bulk Send Pipeline}
         {Built an asynchronous bulk-email pipeline (PHP, MySQL, Redis) with a cron worker delivering via chunked SMTP sessions (\textbf{25} recipients/batch) and a \textbf{900s} timeout-based reclaim mechanism for stalled batches.}
-    \resumeItemListEnd
-
-    \resumeSubheading
-  {Alkan Lab for Bioinformatics and Computational Genomics}{Ankara, Turkey}
-  {Undergraduate Volunteer}{February 2026 - Present}
-  \resumeItemListStart
-      \resumeItem{CuCLARK GPU \& CUDA Modernization}
-        {Forked and modernized CuCLARK (GPU metagenomic classifier, originally CUDA 7.5 / single-arch); upgraded to \textbf{CUDA 11.8} with multi-arch support spanning \textbf{10} GPU generations (Kepler \texttt{sm\_35} through Hopper \texttt{sm\_90}, including K80, V100, A100, RTX 30xx/40xx, H100).}
-      \resumeItem{Build System \& Containerization}
-        {Replaced legacy \texttt{install.sh} with a \textbf{CMake 3.20} build (C++17, CUDA 14, optional OpenMP) and authored a multi-arch \texttt{Dockerfile} published as \texttt{alkanlab/cuclark}; added a unified CLI with \textbf{6} subcommands wrapping the original scripts.}
-      \resumeItem{Batch Classification Pipeline}
-        {Diagnosed a byte-offset batching bug causing duplicate read assignments on small inputs and built a list-mode pipeline with resume, crash-recovery blacklist, and progress monitoring to classify \textbf{3000+} FASTA files in a single DB load.}
     \resumeItemListEnd
 
     \resumeSubheading
@@ -64,31 +64,29 @@
 \section{Projects}
   \resumeSubHeadingListStart
 
+\resumeSubItem{Genie5 — Gene Regulatory Networks from Papers (senior design project, team of five)}
+{Building a system that reads scientific papers and answers a researcher's question with a directed, evidence-backed gene regulatory network. I lead the platform and web application, the cell-line networks and the reports. Supervisor: Prof. Can Alkan.}
+
+\resumeSubItem{Rifinitore — AI Match Explainer (solo, Microsoft $\times$ Premier League hackathon)}
+{Built a system (\textbf{Python}, \textbf{TypeScript}, \textbf{React}, \textbf{Azure}) that simulates football matches, detects the key moments in code and has AI agents explain them in three languages; a verifier checks every number before it is shown.}
+
 \resumeSubItem{osguide.org — Interactive OS Learning Platform}
-{Built an interactive platform (\textbf{React}, \textbf{TypeScript}, \textbf{Vite}) structured around Bilkent's CS342 curriculum.}
-\resumeItemListStart
-  \resumeItem{Concept-to-Simulator Layers}
-    {Designed a three-layer learning flow per topic — concept explanation, animation, and interactive simulator — covering core OS topics such as scheduling, memory management, and synchronization.}
-\resumeItemListEnd
+{Built a platform (\textbf{React}, \textbf{TypeScript}, \textbf{Vite}) with \textbf{21} chapters following Bilkent's CS342 curriculum; each topic goes from explanation to animation to simulator.}
 
 \resumeSubItem{NutriApp — Meal Recommendation Platform}
-{Built backend services for a meal-planning app under the Amazon University Engagement Program.}
-\resumeItemListStart
-  \resumeItem{Serverless REST APIs}
-    {Implemented \textbf{16} REST endpoints on AWS Lambda; won the \textbf{People's Choice Award}, ranking \textbf{1st of 7} teams.}
-\resumeItemListEnd
+{Implemented \textbf{16} REST endpoints on AWS Lambda for a meal-planning app (Amazon University Engagement Program); won the \textbf{People's Choice Award}, \textbf{1st of 7} teams.}
 
   \resumeSubHeadingListEnd
 
 
 %-----------SKILLS-----------------
 \section{Skills}
- \resumeSubHeadingListStart
+ \resumeSkillListStart
     \item{
-      \textbf{Languages}{: C++, TypeScript, JavaScript, PHP, Java}
+      \textbf{Languages}{: C++, Python, TypeScript, JavaScript, PHP, Java}
     }
     \item{
-      \textbf{Frameworks \& Tools}{: React, Redux, Node.js, AWS Lambda, CUDA, Docker, Git}
+      \textbf{Frameworks \& Tools}{: React, Redux, Node.js, AWS Lambda, Azure, CUDA, OpenMP, CMake, Docker, Linux, Git}
     }
     \item{
       \textbf{Databases}{: MongoDB, DynamoDB, MySQL, Redis}

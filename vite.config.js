@@ -6,6 +6,10 @@ import { join } from 'node:path';
 
 const SITE = 'https://kaanoguzkan.com';
 
+// The day this build was made, in Turkey (YYYY-MM-DD). Every push to main is a new build, so
+// the footer shows it as the real "last updated" date.
+const BUILD_DATE = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' });
+
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 // GitHub Pages serves static files only, so crawlers (LinkedIn, Slack, ...) never run the
@@ -93,6 +97,7 @@ function staticRoutes() {
 }
 
 export default defineConfig({
+  define: { __BUILD_DATE__: JSON.stringify(BUILD_DATE) },
   plugins: [
     react(),
     compression({ algorithm: 'gzip' }),

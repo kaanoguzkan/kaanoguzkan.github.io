@@ -17,11 +17,23 @@
   \resumeSubHeadingListStart
     \resumeSubheading
       {Bilkent Universität}{Ankara, Türkei}
-      {B.Sc. Informatik (Computer Engineering)}{Sep. 2023 -- heute}
+      {B.Sc. Informatik (Computer Engineering)}{Sep. 2023 -- Juni 2027 (voraussichtlich)}
   \resumeSubHeadingListEnd
 %-----------EXPERIENCE-----------------
 \section{Berufserfahrung}
   \resumeSubHeadingListStart
+
+    \resumeSubheading
+  {Alkan Lab für Bioinformatik und Computational Genomics}{Ankara, Türkei}
+  {Studentische Hilfskraft (ehrenamtlich)}{Feb. 2026 - heute}
+  \resumeItemListStart
+      \resumeItem{CuCLARK GPU- \& CUDA-Modernisierung}
+        {CuCLARK (GPU-Metagenom-Klassifikator, urspr. CUDA 7.5 / Single-Arch) geforkt und modernisiert; auf \textbf{CUDA 11.8} aktualisiert, mit Unterstützung für \textbf{11} GPU-Architekturen (Kepler \texttt{sm\_35} bis Hopper \texttt{sm\_90}, u.\,a. K80, V100, A100, RTX 30xx/40xx, H100).}
+      \resumeItem{Build-System \& Containerisierung}
+        {Legacy-\texttt{install.sh} durch einen \textbf{CMake-3.20}-Build (C++17, CUDA C++14, optional OpenMP) ersetzt und ein \texttt{Dockerfile} verfasst (veröffentlicht als \texttt{alkanlab/rica\_s\_id\_cuclark}); einheitliche CLI mit \textbf{6} Unterbefehlen ergänzt, die die ursprünglichen Skripte kapselt.}
+      \resumeItem{Batch-Klassifikations-Pipeline}
+        {Byte-Offset-Batching-Bug diagnostiziert, der bei kleinen Eingaben doppelte Read-Zuordnungen verursachte; List-Mode-Pipeline mit Resume, Crash-Recovery-Blacklist und Fortschrittsüberwachung gebaut, die \textbf{3000+} FASTA-Dateien in einem einzigen DB-Ladevorgang klassifiziert.}
+    \resumeItemListEnd
 
     \resumeSubheading
   {JotForm}{Ankara, Türkei}
@@ -31,18 +43,6 @@
         {Plugin-Contract-Architektur für einen Drag-and-Drop-E-Mail-Builder (\textbf{React 18}, \textbf{TypeScript}, \textbf{Redux}) entworfen, bei der \textbf{20} Content-Block-Typen über Canvas, Panel, Vorschau und Exporter hinweg eine einzige typisierte Schnittstelle teilen; neue Blöcke erforderten so \textbf{keine} Änderung bestehender Konsumenten.}
       \resumeItem{Bulk-Send-Pipeline}
         {Asynchrone Bulk-E-Mail-Pipeline (PHP, MySQL, Redis) gebaut, mit einem Cron-Worker, der über gestückelte SMTP-Sitzungen (\textbf{25} Empfänger/Batch) versendet, und einem timeoutbasierten Reclaim-Mechanismus (\textbf{900 s}) für hängende Batches.}
-    \resumeItemListEnd
-
-    \resumeSubheading
-  {Alkan Lab für Bioinformatik und Computational Genomics}{Ankara, Türkei}
-  {Studentische Hilfskraft (ehrenamtlich)}{Feb. 2026 - heute}
-  \resumeItemListStart
-      \resumeItem{CuCLARK GPU- \& CUDA-Modernisierung}
-        {CuCLARK (GPU-Metagenom-Klassifikator, urspr. CUDA 7.5 / Single-Arch) geforkt und modernisiert; auf \textbf{CUDA 11.8} aktualisiert, mit Multi-Arch-Support für \textbf{10} GPU-Generationen (Kepler \texttt{sm\_35} bis Hopper \texttt{sm\_90}, u.\,a. K80, V100, A100, RTX 30xx/40xx, H100).}
-      \resumeItem{Build-System \& Containerisierung}
-        {Legacy-\texttt{install.sh} durch einen \textbf{CMake-3.20}-Build (C++17, CUDA 14, optional OpenMP) ersetzt und ein Multi-Arch-\texttt{Dockerfile} verfasst (veröffentlicht als \texttt{alkanlab/cuclark}); einheitliche CLI mit \textbf{6} Unterbefehlen ergänzt, die die ursprünglichen Skripte kapselt.}
-      \resumeItem{Batch-Klassifikations-Pipeline}
-        {Byte-Offset-Batching-Bug diagnostiziert, der bei kleinen Eingaben doppelte Read-Zuordnungen verursachte; List-Mode-Pipeline mit Resume, Crash-Recovery-Blacklist und Fortschrittsüberwachung gebaut, die \textbf{3000+} FASTA-Dateien in einem einzigen DB-Ladevorgang klassifiziert.}
     \resumeItemListEnd
 
     \resumeSubheading
@@ -64,31 +64,29 @@
 \section{Projekte}
   \resumeSubHeadingListStart
 
+\resumeSubItem{Genie5 — Genregulationsnetzwerke aus Fachartikeln (Senior-Design-Projekt, Fünferteam)}
+{System in Entwicklung, das Fachartikel liest und Forschungsfragen mit einem gerichteten, belegbasierten Genregulationsnetzwerk beantwortet. Leitung von Plattform und Web-App, Zelllinien-Netzwerken und Berichten. Betreuer: Prof. Can Alkan.}
+
+\resumeSubItem{Rifinitore — KI-Erklärer für Fußballspiele (Einzelprojekt, Microsoft $\times$ Premier League Hackathon)}
+{System (\textbf{Python}, \textbf{TypeScript}, \textbf{React}, \textbf{Azure}) gebaut, das Fußballspiele simuliert, wichtige Momente per Code erkennt und von KI-Agenten in drei Sprachen erklären lässt; ein Prüfer kontrolliert jede Zahl vor der Anzeige.}
+
 \resumeSubItem{osguide.org — Interaktive Lernplattform für Betriebssysteme}
-{Interaktive Plattform (\textbf{React}, \textbf{TypeScript}, \textbf{Vite}) entwickelt, die sich am CS342-Lehrplan der Bilkent orientiert.}
-\resumeItemListStart
-  \resumeItem{Von Konzept zu Simulator}
-    {Pro Thema einen dreistufigen Lernfluss entworfen — Konzepterklärung, Animation und interaktiver Simulator — der zentrale Betriebssystemthemen wie Scheduling, Speicherverwaltung und Synchronisation abdeckt.}
-\resumeItemListEnd
+{Plattform (\textbf{React}, \textbf{TypeScript}, \textbf{Vite}) mit \textbf{21} Kapiteln nach dem CS342-Lehrplan der Bilkent; jedes Thema mit Erklärung, Animation und Simulator.}
 
 \resumeSubItem{NutriApp — Plattform für Mahlzeitenempfehlungen}
-{Backend-Dienste für eine Meal-Planning-App im Amazon University Engagement Program entwickelt.}
-\resumeItemListStart
-  \resumeItem{Serverless-REST-APIs}
-    {\textbf{16} REST-Endpunkte auf AWS Lambda implementiert; \textbf{People's Choice Award} gewonnen, \textbf{Platz 1 von 7} Teams.}
-\resumeItemListEnd
+{\textbf{16} REST-Endpunkte auf AWS Lambda für eine Meal-Planning-App (Amazon University Engagement Program); \textbf{People's Choice Award}, \textbf{Platz 1 von 7} Teams.}
 
   \resumeSubHeadingListEnd
 
 
 %-----------SKILLS-----------------
 \section{Kenntnisse}
- \resumeSubHeadingListStart
+ \resumeSkillListStart
     \item{
-      \textbf{Programmiersprachen}{: C++, TypeScript, JavaScript, PHP, Java}
+      \textbf{Programmiersprachen}{: C++, Python, TypeScript, JavaScript, PHP, Java}
     }
     \item{
-      \textbf{Frameworks \& Tools}{: React, Redux, Node.js, AWS Lambda, CUDA, Docker, Git}
+      \textbf{Frameworks \& Tools}{: React, Redux, Node.js, AWS Lambda, Azure, CUDA, OpenMP, CMake, Docker, Linux, Git}
     }
     \item{
       \textbf{Datenbanken}{: MongoDB, DynamoDB, MySQL, Redis}

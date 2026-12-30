@@ -19,12 +19,7 @@
   },
   "hero": {
     "name": "S. Kaan Oğuzkan",
-    "indexLabel": "⌘ Dizin — 01 / Kişisel site · v.2026",
-    "headline": {
-      "line1": "Genomik ve",
-      "line2": "öğrenme için",
-      "line3": "hesaplama"
-    },
+    "indexLabel": "⌘ Dizin — 01 / Kişisel site · v.{{year}}",
     "metaText": "<strong>Bilkent Üniversitesi</strong>'nde Bilgisayar Mühendisliği lisans öğrencisi ve <strong>Alkan Lab</strong>'da gönüllü araştırmacı. DNA dizileme verileri için GPU yazılımları ve kanıta dayalı gen düzenlenmesi haritaları üzerinde çalışıyor, bilgisayar bilimini öğrenmeyi kolaylaştıran araçlar geliştiriyorum.",
     "subtitle": "CS @ Bilkent | Lisans Gönüllü Araştırmacı @ Alkan Lab",
     "tagline": "Genomik ve öğrenme için hesaplama.",
@@ -48,7 +43,7 @@
       "focusValue": "Hesaplamalı biyoloji · GPU ile hesaplama · Bilgisayar bilimi eğitimi"
     },
     "paragraph1": "<strong>Bilkent Üniversitesi</strong>'nde Bilgisayar Mühendisliği lisans öğrencisiyim (2027 mezunu); hesaplamalı biyoloji, yüksek başarımlı hesaplama ve bilgisayar bilimi eğitimi ilgi alanlarım. Dikkatli mühendisliğin bir analizi daha hızlı, daha tekrarlanabilir veya daha anlaşılır kıldığı işleri seviyorum.",
-    "paragraph2": "<strong>Alkan Biyoenformatik ve Hesaplamalı Genomik Laboratuvarı</strong>'nda (yönetici: Prof. Can Alkan) lisans gönüllü araştırmacıyım; bir DNA örneğinde hangi organizmaların bulunduğunu belirleyen GPU tabanlı CuCLARK aracını modernize ediyor ve onu binlerce dizileme dosyası üzerinde çalıştıran işlem hatları kuruyorum. Dört sınıf arkadaşımla birlikte, yine Prof. Alkan danışmanlığında, biyomedikal soruları kanıta dayalı gen düzenlenmesi haritalarına dönüştüren bitirme tasarım projemiz <strong>Genie5</strong>'i de geliştiriyorum. Ayrıca işletim sistemlerini öğrenmek için ücretsiz, etkileşimli bir platform olan <strong>OSGuide</strong>'ı geliştirdim. Daha önce <strong>JotForm</strong>'da (staj) ve <strong>Look & Cash</strong>'te (yarı zamanlı) yazılım mühendisliği yaptım.",
+    "paragraph2": "<strong>Alkan Biyoenformatik ve Hesaplamalı Genomik Laboratuvarı</strong>'nda (yönetici: Prof. Can Alkan) lisans gönüllü araştırmacıyım; bir DNA örneğinde hangi organizmaların bulunduğunu belirleyen GPU tabanlı CuCLARK aracını modernize ediyor ve onu binlerce dizileme dosyası üzerinde çalıştıran işlem hatları kuruyorum. Dört sınıf arkadaşımla birlikte, yine Prof. Alkan danışmanlığında, biyomedikal soruları kanıta dayalı gen düzenlenmesi haritalarına dönüştüren bitirme tasarım projemiz <strong>Genie5</strong>'i de geliştiriyorum. Ayrıca işletim sistemlerini öğrenmek için ücretsiz, etkileşimli bir platform olan <strong>OSGuide</strong>'ı ve Microsoft × Premier League hackathonu için, simüle edilmiş futbol maçlarını oynanırken açıklayan <strong>Rifinitore</strong>'yi geliştirdim. Daha önce <strong>JotForm</strong>'da (staj) ve <strong>Look & Cash</strong>'te (yarı zamanlı) yazılım mühendisliği yaptım.",
     "labels": {
       "location": "Konum",
       "languages": "Diller"
@@ -81,13 +76,13 @@
         "bullets": [
           {
             "head": "CuCLARK GPU ve CUDA Modernizasyonu",
-            "desc": "CuCLARK, DNA dizileme okumalarını GPU'lar ile en olası geldikleri organizmaya göre sınıflandırır. Onu CUDA 7.5'ten 11.8'e yükselttim; böylece Kepler (K80) ile Hopper (H100) arasındaki on NVIDIA GPU neslinde derlenip çalışıyor.",
-            "metrics": ["CUDA 7.5 → 11.8", "10 GPU nesli", "K80 → H100"]
+            "desc": "CuCLARK, DNA dizileme okumalarını GPU'lar ile en olası geldikleri organizmaya göre sınıflandırır. Onu CUDA 7.5'ten 11.8'e yükselttim; böylece Kepler'den (K80) Hopper'a (H100) kadar 11 NVIDIA GPU mimarisinde derlenip çalışıyor.",
+            "metrics": ["CUDA 7.5 → 11.8", "11 GPU mimarisi", "K80 → H100"]
           },
           {
             "head": "Build Sistemi ve Konteynerleştirme",
-            "desc": "Eski kurulum betiğini CMake tabanlı bir build ile değiştirdim ve çok mimarili bir Docker imajı (alkanlab/cuclark) yayımladım; böylece araç elle kurulum gerektirmeden tekrarlanabilir biçimde derlenip çalıştırılabiliyor.",
-            "metrics": ["CMake 3.20", "C++17 / CUDA 14", "6 alt komutlu CLI"]
+            "desc": "Eski kurulum betiğini CMake tabanlı bir build ile değiştirdim ve bir Docker imajı (alkanlab/rica_s_id_cuclark) yayımladım; böylece araç elle kurulum gerektirmeden tekrarlanabilir biçimde derlenip çalıştırılabiliyor.",
+            "metrics": ["CMake 3.20", "C++17 / CUDA C++14", "6 alt komutlu CLI"]
           },
           {
             "head": "Toplu Sınıflandırma İşlem Hattı",
@@ -191,9 +186,32 @@
         "screenshots": [],
         "tags": ["Biyoenformatik", "Gen Düzenlenmesi", "Bilgi Grafikleri", "Çok Ajanlı Sistemler"],
         "github": "",
-        "linkText": "Proje raporları proje web sitesinde yayımlanacak.",
+        "linkText": "Proje raporları proje web sitesinde yayında.",
         "demo": "https://twin-pathways.github.io",
         "demoLabel": "Proje web sitesi",
+        "image": ""
+      },
+      {
+        "online": true,
+        "year": "2026",
+        "name": "Rifinitore",
+        "slug": "rifinitore",
+        "label": "Microsoft × Premier League — Inside the Game Hackathonu",
+        "description": "Microsoft × Premier League hackathonu için tek başıma geliştirdiğim, futbol maçlarını canlı açıklayan bir sistem. Kod, simüle edilmiş bir maçtaki önemli anları bulur; yapay zeka ajanları bu anların neden önemli olduğunu bir analiste veya sıradan bir taraftara göre açıklar; bir doğrulayıcı her sayıyı ekrana gelmeden önce kontrol eder.",
+        "detailedDescription": "Adını son pası veren oyuncudan alan Rifinitore, sentetik maç olaylarını, maç oynanırken ekranda beliren açıklamalara dönüştürür. İstatistikleri kod hesaplar, önemli anları kod bulur; bir yapay zeka ajanları ekibi her anın neden önemli olduğunu İngilizce, İspanyolca veya Türkçe olarak, bir analiste veya sıradan bir taraftara göre açıklar. Kodla yazılmış bir doğrulayıcı her sayıyı, oyuncuyu ve kulübü kanıtla karşılaştırır; bir düzeltmeden sonra hâlâ geçemeyen metnin yerine hazır bir şablon gösterilir. İzleyiciler maç hakkında soru da sorabilir; yanıtlar yalnızca o ana kadar olanlara dayanır. Tüm veriler sentetiktir. Projeyi Ekim 2026'da Microsoft × Premier League Inside the Game hackathonu için tek başıma tasarlayıp geliştirdim. Canlı servis değerlendirme süresince Azure'da çalıştı; portfolyo sürümü kaydedilmiş üç maçı yeniden oynatıyor.",
+        "highlights": [
+          "Tek kişilik proje: simülatör, analiz, yapay zeka ajanları, web uygulaması ve Azure dağıtımı",
+          "Metindeki her sayı, oyuncu ve kulüp kod tarafından kanıtla karşılaştırılır",
+          "Analistler ve taraftarlar için İngilizce, İspanyolca ve Türkçe açıklamalar",
+          "Maçla ilgili sorular yalnızca o ana kadar olanlara göre yanıtlanır",
+          "Azure Container Apps, Functions, Event Grid ve SignalR üzerinde olay güdümlü işlem hattı"
+        ],
+        "screenshots": [],
+        "tags": ["Python", "TypeScript", "React", "Azure", "Çok Ajanlı Sistemler"],
+        "github": "https://github.com/kaanoguzkan/insidethegamehackathon",
+        "linkText": "GitHub'da Gör",
+        "demo": "https://kaanoguzkan.com/insidethegamehackathon/",
+        "demoLabel": "Demoyu aç",
         "image": ""
       },
       {
@@ -295,10 +313,10 @@
   "skills": {
     "title": "Yetenekler",
     "categories": [
-      { "name": "Programlama Dilleri", "icon": "code", "items": ["C++", "Java", "TypeScript", "JavaScript"] },
+      { "name": "Programlama Dilleri", "icon": "code", "items": ["C++", "Python", "TypeScript", "JavaScript", "PHP", "Java"] },
       { "name": "Yüksek Başarımlı Hesaplama", "icon": "server", "items": ["CUDA", "OpenMP", "CMake", "Linux", "Docker"] },
       { "name": "Veritabanları", "icon": "database", "items": ["MongoDB", "DynamoDB", "MySQL", "Redis"] },
-      { "name": "Web Geliştirme", "icon": "code", "items": ["React", "Node.js", "AWS Lambda", "REST API'leri"] },
+      { "name": "Web Geliştirme", "icon": "code", "items": ["React", "Redux", "Node.js", "AWS Lambda", "Azure", "REST API'leri"] },
       { "name": "Pratikler", "icon": "wrench", "items": ["Git", "GitHub", "OOP", "Yazılım Tasarımı", "Tekrarlanabilir Build'ler", "Proje Yönetimi"] },
       { "name": "Diğer", "icon": "brain", "items": ["Eğitim Yazılımları", "Oyun Geliştirme"] }
     ]
@@ -400,16 +418,16 @@
   },
   "caseStudies": {
     "genie5": {
-      "role": "Ekip üyesi, bitirme tasarım projesi (beş kişilik ekip)",
+      "role": "Beş kişilik ekip; platform ve web uygulaması, hücre hattı ağları ve raporların lideri",
       "context": "Gen verilerinin istatistiksel analizi iki genin ilişkili olduğunu gösterebilir, ancak hangisinin diğerini düzenlediğini nadiren söyler. Araştırmacılar bunu çoğu zaman literatürü gen çifti gen çifti elle tarayarak çözer. Genie5 (GEne Network Inference from Evidence), Bilkent Üniversitesi'nde bir CS491/CS492 bitirme tasarım projesi olarak bu taramayı otomatikleştirir.",
       "approach": [
         {
-          "head": "Makalelerden ve veri tabanlarından kanıt",
-          "body": "Genie5 bir biyomedikal araştırma sorusundan yola çıkar ve bilimsel makalelerden ve küratörlü biyolojik veri tabanlarından kanıt toplar. Proje web sitesindeki örnek, Europe PMC, NCBI Entrez ve STRING gibi kaynakları gösterir."
+          "head": "Makalelerden kanıt",
+          "body": "Genie5 bir biyomedikal araştırma sorusundan yola çıkar, makaleleri PubTator3 ve Europe PMC üzerinden bulur ve kendi donanımımızda çalışan modellerle okur. Sonuçlar SIGNOR, OmniPath ve CollecTRI gibi küratörlü veri tabanlarıyla karşılaştırılır."
         },
         {
           "head": "Yönsüzden yönlüye",
-          "body": "STRING gibi ilişki veri tabanları iki genin bağlantılı olduğunu bildirir ancak yön içermez. Çok ajanlı bir sistem olan Genie5, bu tür yönsüz ağları yönlü, kaynaklı bilgi grafiklerine dönüştürür."
+          "body": "İki gen arasındaki bir bağlantı, hangisinin diğerini etkilediğini söylemez. Genie5 bu tür yönsüz bağlantıları, her bağlantının kaynağını gösteren yönlü bir ağa dönüştürür."
         },
         {
           "head": "Çelişen raporları uzlaştırma",
@@ -423,7 +441,7 @@
       "outcome": [
         "Devam ediyor: CS491/CS492 bitirme tasarım projesi",
         "Danışman: Prof. Can Alkan",
-        "Raporlar proje web sitesinde yayımlanacak"
+        "Üç rapor proje web sitesinde yayımlandı"
       ],
       "team": [
         "Sırrı Kaan Oğuzkan",
@@ -445,6 +463,41 @@
           "affiliation": "Case Center for Proteomics and Bioinformatics, Case Western Reserve University",
           "url": "https://case.edu/medicine/nutrition/about-us/faculty/gurkan-bebek"
         }
+      ]
+    },
+    "rifinitore": {
+      "role": "Tek kişilik proje: tasarım, geliştirme ve yayına alma",
+      "context": "Skor, bir maçın neden döndüğünü söylemez. Microsoft × Premier League Inside the Game hackathonu (Ekim 2026), sentetik maç verisini insanların takip edebileceği açıklamalara dönüştüren bir sistem istiyordu. Rifinitore simüle edilmiş bir maçı oynatır ve bir analist veya sıradan bir taraftar için dakika dakika açıklar.",
+      "approach": [
+        {
+          "head": "Simüle edilmiş maç",
+          "body": "Bir simülatör kurgusal kulüpler arasında maçlar oynatır; maç olaylarını ve saniyede beş kez oyuncularla topun konumlarını üretir. Gerçek maç verisi kullanılmaz."
+        },
+        {
+          "head": "Kod hesaplar, modeller açıklar",
+          "body": "Hızlar, pres, gol beklentisi, kazanma olasılığı ve önemli anlar sıradan koddan gelir. Dil modelleri yalnızca seçer, açıklar ve ifade eder."
+        },
+        {
+          "head": "Kodla yazılmış doğrulayıcı",
+          "body": "Bir metindeki her sayı, oyuncu ve kulüp kanıtla karşılaştırılır. Geçemeyen metin bir kez düzeltilir; yine geçemezse yerine kontrol edilmiş bir şablon gösterilir."
+        },
+        {
+          "head": "Tek maç, farklı izleyiciler",
+          "body": "Aynı an bir analist veya sıradan bir taraftar için İngilizce, İspanyolca veya Türkçe yazılır."
+        },
+        {
+          "head": "Maça sor",
+          "body": "İzleyiciler günlük dille soru sorabilir. Yanıtlar yalnızca maçta o ana kadar olanları kullanır; böylece sonraki bir golü ele vermez."
+        },
+        {
+          "head": "Azure üzerinde",
+          "body": "Canlı servis Azure Container Apps, Functions, Event Grid, Cosmos DB ve SignalR kullanıyordu. Değerlendirme süresince (27 Ekim – 10 Kasım 2026) çalıştı, ardından masrafı durdurmak için kapatıldı."
+        }
+      ],
+      "outcome": [
+        "Microsoft × Premier League hackathonuna gönderildi",
+        "Tarayıcıda yeniden izlenebilen üç kayıtlı maç",
+        "Kod ve belgeler GitHub'da"
       ]
     },
     "osguide": {
@@ -613,7 +666,7 @@
     "notFound": "Yazı bulunamadı."
   },
   "footer": {
-    "copyright": "© 2026 S. Kaan Oğuzkan. Tüm hakları saklıdır.",
+    "copyright": "© {{year}} S. Kaan Oğuzkan. Tüm hakları saklıdır.",
     "setIn": "Space Grotesk, Inter & JetBrains Mono ile dizilmiştir.",
     "lastUpdated": "Son güncelleme",
     "quickLinks": "Hızlı Bağlantılar",

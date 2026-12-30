@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 
-const SLUGS = ['genie5', 'osguide', 'artifactum', 'nutriapp'];
+const SLUGS = ['genie5', 'rifinitore', 'osguide', 'artifactum', 'nutriapp'];
 const PHOTOS = JSON.parse(readFileSync('src/data/photos.json', 'utf-8'));
 const SECTIONS = ['about', 'experience', 'academics', 'projects', 'skills', 'volunteering', 'contact'];
 
@@ -39,7 +39,7 @@ async function setLang(page, lang) {
 test('home renders every section and the Now strip', async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto('/');
-  await expect(page.locator('h1').first()).toContainText('for genomics');
+  await expect(page.locator('h1')).toHaveText('S. Kaan Oguzkan');
   await expect(page.locator('.now-item')).toHaveCount(4);
   for (const id of SECTIONS) await expect(page.locator(`section#${id}`)).toBeAttached();
   // Research experience leads; industry roles follow.
@@ -56,6 +56,18 @@ for (const [lang, word] of [['tr', 'Deneyim'], ['de', 'Erfahrung']]) {
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
     await expect(page.locator('#experience .block-title')).toHaveText(word);
     expect(errors).toEqual([]);
+  });
+}
+
+for (const lang of ['en', 'tr', 'de']) {
+  test(`dates come from the build, not from the visitor's clock (${lang})`, async ({ page }) => {
+    await setLang(page, lang);
+    await page.clock.setFixedTime('2041-05-01');
+    await page.goto('/');
+    await expect(page.locator('.hero-index')).toHaveText(/v\.20[23]\d$/);
+    const footer = page.locator('.footer-colophon');
+    await expect(footer).toContainText(/© 20[23]\d S\. Kaan/);
+    await expect(footer).toHaveText(/ 20[23]\d$/);
   });
 }
 

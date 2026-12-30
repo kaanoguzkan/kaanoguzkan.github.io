@@ -19,12 +19,7 @@
   },
   "hero": {
     "name": "S. Kaan Oğuzkan",
-    "indexLabel": "⌘ Index — 01 / Persönliche Site · v.2026",
-    "headline": {
-      "line1": "Computing",
-      "line2": "für Genomik",
-      "line3": "und Lernen"
-    },
+    "indexLabel": "⌘ Index — 01 / Persönliche Site · v.{{year}}",
     "metaText": "Informatikstudent (Bachelor) an der <strong>Bilkent-Universität</strong> und ehrenamtliche studentische Hilfskraft am <strong>Alkan Lab</strong>. Ich arbeite an GPU-Software für DNA-Sequenzierdaten und an belegbasierten Karten der Genregulation und baue Werkzeuge, die das Lernen der Informatik erleichtern.",
     "subtitle": "CS @ Bilkent | Studentische Hilfskraft @ Alkan Lab",
     "tagline": "Computing für Genomik und Lernen.",
@@ -48,7 +43,7 @@
       "focusValue": "Computational Biology · GPU-Computing · Informatikdidaktik"
     },
     "paragraph1": "Ich studiere Informatik (Computer Engineering, Bachelor) an der <strong>Bilkent-Universität</strong> (Abschluss 2027) und interessiere mich für Computational Biology, Hochleistungsrechnen und die Didaktik der Informatik. Mich reizen Arbeiten, bei denen sorgfältiges Engineering eine Analyse schneller, reproduzierbarer oder verständlicher macht.",
-    "paragraph2": "Ich bin ehrenamtliche studentische Hilfskraft am <strong>Alkan Lab für Bioinformatik und Computational Genomics</strong> (Leitung: Prof. Can Alkan): Dort modernisiere ich CuCLARK, ein GPU-Werkzeug, das bestimmt, welche Organismen in einer DNA-Probe vorkommen, und baue Pipelines, die es über Tausende Sequenzdateien laufen lassen. Mit vier Kommilitonen und ebenfalls unter Betreuung von Prof. Alkan baue ich außerdem <strong>Genie5</strong>, unser Senior-Design-Projekt, das biomedizinische Fragen in belegbasierte Karten der Genregulation übersetzt. Außerdem habe ich <strong>OSGuide</strong> gebaut, eine kostenlose interaktive Plattform zum Lernen von Betriebssystemen. Zuvor habe ich Software-Entwicklung bei <strong>JotForm</strong> (Praktikum) und <strong>Look & Cash</strong> (Werkstudent) betrieben.",
+    "paragraph2": "Ich bin ehrenamtliche studentische Hilfskraft am <strong>Alkan Lab für Bioinformatik und Computational Genomics</strong> (Leitung: Prof. Can Alkan): Dort modernisiere ich CuCLARK, ein GPU-Werkzeug, das bestimmt, welche Organismen in einer DNA-Probe vorkommen, und baue Pipelines, die es über Tausende Sequenzdateien laufen lassen. Mit vier Kommilitonen und ebenfalls unter Betreuung von Prof. Alkan baue ich außerdem <strong>Genie5</strong>, unser Senior-Design-Projekt, das biomedizinische Fragen in belegbasierte Karten der Genregulation übersetzt. Außerdem habe ich <strong>OSGuide</strong> gebaut, eine kostenlose interaktive Plattform zum Lernen von Betriebssystemen, und für einen Hackathon von Microsoft und der Premier League <strong>Rifinitore</strong>, das simulierte Fußballspiele erklärt, während sie laufen. Zuvor habe ich Software-Entwicklung bei <strong>JotForm</strong> (Praktikum) und <strong>Look & Cash</strong> (Werkstudent) betrieben.",
     "labels": {
       "location": "Standort",
       "languages": "Sprachen"
@@ -81,13 +76,13 @@
         "bullets": [
           {
             "head": "CuCLARK GPU- & CUDA-Modernisierung",
-            "desc": "CuCLARK ordnet DNA-Sequenzierreads per GPU dem Organismus zu, aus dem sie am wahrscheinlichsten stammen. Ich habe es von CUDA 7.5 auf 11.8 aktualisiert, sodass es auf zehn NVIDIA-GPU-Generationen von Kepler (K80) bis Hopper (H100) gebaut und ausgeführt werden kann.",
-            "metrics": ["CUDA 7.5 → 11.8", "10 GPU-Generationen", "K80 → H100"]
+            "desc": "CuCLARK ordnet DNA-Sequenzierreads per GPU dem Organismus zu, aus dem sie am wahrscheinlichsten stammen. Ich habe es von CUDA 7.5 auf 11.8 aktualisiert, sodass es für 11 NVIDIA-GPU-Architekturen von Kepler (K80) bis Hopper (H100) gebaut und darauf ausgeführt werden kann.",
+            "metrics": ["CUDA 7.5 → 11.8", "11 GPU-Architekturen", "K80 → H100"]
           },
           {
             "head": "Build-System & Containerisierung",
-            "desc": "Das alte Installationsskript durch einen CMake-Build ersetzt und ein Multi-Arch-Docker-Image (alkanlab/cuclark) veröffentlicht, sodass sich das Werkzeug reproduzierbar ohne manuelles Setup bauen und ausführen lässt.",
-            "metrics": ["CMake 3.20", "C++17 / CUDA 14", "CLI mit 6 Unterbefehlen"]
+            "desc": "Das alte Installationsskript durch einen CMake-Build ersetzt und ein Docker-Image (alkanlab/rica_s_id_cuclark) veröffentlicht, sodass sich das Werkzeug reproduzierbar ohne manuelles Setup bauen und ausführen lässt.",
+            "metrics": ["CMake 3.20", "C++17 / CUDA C++14", "CLI mit 6 Unterbefehlen"]
           },
           {
             "head": "Batch-Klassifikations-Pipeline",
@@ -191,9 +186,32 @@
         "screenshots": [],
         "tags": ["Bioinformatik", "Genregulation", "Wissensgraphen", "Multiagentensysteme"],
         "github": "",
-        "linkText": "Projektberichte werden auf der Projektwebsite veröffentlicht.",
+        "linkText": "Die Projektberichte stehen auf der Projektwebsite.",
         "demo": "https://twin-pathways.github.io",
         "demoLabel": "Projektwebsite",
+        "image": ""
+      },
+      {
+        "online": true,
+        "year": "2026",
+        "name": "Rifinitore",
+        "slug": "rifinitore",
+        "label": "Microsoft × Premier League — Inside-the-Game-Hackathon",
+        "description": "Ein System, das Fußballspiele live erklärt, allein entwickelt für den Hackathon von Microsoft und der Premier League. Code findet die wichtigen Momente eines simulierten Spiels, KI-Agenten erklären Analysten oder Gelegenheitsfans, warum sie zählen, und ein Prüfer kontrolliert jede Zahl, bevor sie auf dem Bildschirm erscheint.",
+        "detailedDescription": "Rifinitore, benannt nach dem Spieler, der den letzten Pass spielt, macht aus synthetischen Spielereignissen Erklärungen, die während des Spiels auf dem Bildschirm erscheinen. Code berechnet die Statistiken und erkennt die wichtigen Momente; ein Team von KI-Agenten erklärt Analysten oder Gelegenheitsfans auf Englisch, Spanisch oder Türkisch, warum jeder Moment zählt. Ein in Code geschriebener Prüfer gleicht jede Zahl, jeden Spieler und jeden Verein mit den Belegen ab; Text, der auch nach einer Korrektur durchfällt, wird durch eine Vorlage ersetzt. Zuschauer können auch Fragen zum Spiel stellen, die nur aus dem bisherigen Spielverlauf beantwortet werden. Alle Daten sind synthetisch. Ich habe das Projekt im Oktober 2026 allein für den Inside-the-Game-Hackathon von Microsoft und der Premier League entworfen und gebaut. Der Live-Dienst lief während der Bewertung auf Azure; die Portfolio-Version spielt drei aufgezeichnete Spiele ab.",
+        "highlights": [
+          "Einzelprojekt: Simulator, Analysen, KI-Agenten, Web-App und Azure-Deployment",
+          "Jede Zahl, jeder Spieler und jeder Verein im Text wird per Code mit den Belegen abgeglichen",
+          "Erklärungen für Analysten und Gelegenheitsfans auf Englisch, Spanisch und Türkisch",
+          "Fragen zum Spiel werden nur aus dem bisherigen Spielverlauf beantwortet",
+          "Ereignisgesteuerte Pipeline mit Azure Container Apps, Functions, Event Grid und SignalR"
+        ],
+        "screenshots": [],
+        "tags": ["Python", "TypeScript", "React", "Azure", "Multiagentensysteme"],
+        "github": "https://github.com/kaanoguzkan/insidethegamehackathon",
+        "linkText": "Auf GitHub ansehen",
+        "demo": "https://kaanoguzkan.com/insidethegamehackathon/",
+        "demoLabel": "Demo öffnen",
         "image": ""
       },
       {
@@ -295,10 +313,10 @@
   "skills": {
     "title": "Fähigkeiten",
     "categories": [
-      { "name": "Sprachen", "icon": "code", "items": ["C++", "Java", "TypeScript", "JavaScript"] },
+      { "name": "Sprachen", "icon": "code", "items": ["C++", "Python", "TypeScript", "JavaScript", "PHP", "Java"] },
       { "name": "Hochleistungsrechnen", "icon": "server", "items": ["CUDA", "OpenMP", "CMake", "Linux", "Docker"] },
       { "name": "Datenbanken", "icon": "database", "items": ["MongoDB", "DynamoDB", "MySQL", "Redis"] },
-      { "name": "Webentwicklung", "icon": "code", "items": ["React", "Node.js", "AWS Lambda", "REST-APIs"] },
+      { "name": "Webentwicklung", "icon": "code", "items": ["React", "Redux", "Node.js", "AWS Lambda", "Azure", "REST-APIs"] },
       { "name": "Praktiken", "icon": "wrench", "items": ["Git", "GitHub", "OOP", "Softwaredesign", "Reproduzierbare Builds", "Projektmanagement"] },
       { "name": "Sonstiges", "icon": "brain", "items": ["Lernsoftware", "Spieleentwicklung"] }
     ]
@@ -400,16 +418,16 @@
   },
   "caseStudies": {
     "genie5": {
-      "role": "Teammitglied, Senior-Design-Projekt (Team aus fünf Personen)",
+      "role": "Fünferteam; Leitung von Plattform und Web-App, Zelllinien-Netzwerken und Berichten",
       "context": "Statistische Analysen von Gendaten können zeigen, dass zwei Gene zusammenhängen, aber selten, welches das andere reguliert. Forschende klären das meist per Hand in der Literatur, Genpaar für Genpaar. Genie5 (GEne Network Inference from Evidence) automatisiert diese Recherche als CS491/CS492-Senior-Design-Projekt an der Bilkent-Universität.",
       "approach": [
         {
-          "head": "Belege aus Artikeln und Datenbanken",
-          "body": "Genie5 geht von einer biomedizinischen Forschungsfrage aus und sammelt Belege aus wissenschaftlichen Artikeln und kuratierten biologischen Datenbanken. Das Beispiel auf der Projektwebsite zeigt Quellen wie Europe PMC, NCBI Entrez und STRING."
+          "head": "Belege aus Artikeln",
+          "body": "Genie5 geht von einer biomedizinischen Forschungsfrage aus, findet Artikel über PubTator3 und Europe PMC und liest sie mit Modellen, die auf unserer eigenen Hardware laufen. Die Ergebnisse werden mit kuratierten Datenbanken wie SIGNOR, OmniPath und CollecTRI verglichen."
         },
         {
           "head": "Von ungerichtet zu gerichtet",
-          "body": "Assoziationsdatenbanken wie STRING melden, dass zwei Gene verbunden sind, enthalten aber keine Richtung. Genie5, ein Multiagentensystem, verwandelt solche ungerichteten Netzwerke in gerichtete Wissensgraphen mit Quellenangaben."
+          "body": "Eine Verbindung zwischen zwei Genen sagt nicht, welches auf das andere wirkt. Genie5 macht aus solchen ungerichteten Verbindungen ein gerichtetes Netzwerk, in dem jede Verbindung ihre Quelle zeigt."
         },
         {
           "head": "Widersprüchliche Berichte abgleichen",
@@ -423,7 +441,7 @@
       "outcome": [
         "In Arbeit: CS491/CS492-Senior-Design-Projekt",
         "Betreut von Prof. Can Alkan",
-        "Berichte werden auf der Projektwebsite veröffentlicht"
+        "Drei Berichte auf der Projektwebsite veröffentlicht"
       ],
       "team": [
         "Sırrı Kaan Oğuzkan",
@@ -445,6 +463,41 @@
           "affiliation": "Case Center for Proteomics and Bioinformatics, Case Western Reserve University",
           "url": "https://case.edu/medicine/nutrition/about-us/faculty/gurkan-bebek"
         }
+      ]
+    },
+    "rifinitore": {
+      "role": "Einzelprojekt: Konzept, Entwicklung und Deployment",
+      "context": "Ein Spielstand sagt nicht, warum ein Spiel gekippt ist. Der Inside-the-Game-Hackathon von Microsoft und der Premier League (Oktober 2026) suchte ein System, das synthetische Spieldaten in verständliche Erklärungen verwandelt. Rifinitore spielt ein simuliertes Spiel ab und erklärt es Minute für Minute, für Analysten oder Gelegenheitsfans.",
+      "approach": [
+        {
+          "head": "Ein simuliertes Spiel",
+          "body": "Ein Simulator spielt Partien zwischen erfundenen Vereinen und liefert die Ereignisse sowie fünfmal pro Sekunde die Positionen von Spielern und Ball. Echte Spieldaten werden nicht verwendet."
+        },
+        {
+          "head": "Code rechnet, Modelle erklären",
+          "body": "Geschwindigkeiten, Pressing, Expected Goals, Siegwahrscheinlichkeit und die wichtigen Momente kommen aus gewöhnlichem Code. Sprachmodelle wählen nur aus, erklären und formulieren."
+        },
+        {
+          "head": "Ein Prüfer in Code",
+          "body": "Jede Zahl, jeder Spieler und jeder Verein in einem Text wird mit den Belegen abgeglichen. Fällt ein Text durch, wird er einmal korrigiert; fällt er erneut durch, erscheint stattdessen eine geprüfte Vorlage."
+        },
+        {
+          "head": "Ein Spiel, verschiedene Zuschauer",
+          "body": "Derselbe Moment wird für Analysten oder Gelegenheitsfans geschrieben, auf Englisch, Spanisch oder Türkisch."
+        },
+        {
+          "head": "Das Spiel befragen",
+          "body": "Zuschauer können Fragen in Alltagssprache stellen. Die Antworten nutzen nur, was im Spiel bisher passiert ist, und verraten so kein späteres Tor."
+        },
+        {
+          "head": "Betrieb auf Azure",
+          "body": "Der Live-Dienst nutzte Azure Container Apps, Functions, Event Grid, Cosmos DB und SignalR. Er lief während der Bewertung (27. Oktober bis 10. November 2026) und wurde danach abgeschaltet, um Kosten zu sparen."
+        }
+      ],
+      "outcome": [
+        "Eingereicht beim Hackathon von Microsoft und der Premier League",
+        "Drei aufgezeichnete Spiele zum Abspielen im Browser",
+        "Code und Dokumentation auf GitHub"
       ]
     },
     "osguide": {
@@ -613,7 +666,7 @@
     "notFound": "Beitrag nicht gefunden."
   },
   "footer": {
-    "copyright": "© 2026 S. Kaan Oğuzkan. Alle Rechte vorbehalten.",
+    "copyright": "© {{year}} S. Kaan Oğuzkan. Alle Rechte vorbehalten.",
     "setIn": "Gesetzt in Space Grotesk, Inter & JetBrains Mono.",
     "lastUpdated": "Zuletzt aktualisiert",
     "quickLinks": "Schnellzugriff",
