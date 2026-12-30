@@ -18,7 +18,14 @@ const MANIFEST = resolve(here, '../src/data/photos.json');
 const MAX_PER_RELEASE = 1000; // GitHub's limit
 
 const photos = JSON.parse(readFileSync(MANIFEST, 'utf-8'));
-const fileFor = (photo) => ['jpg', 'png', 'webp'].map((ext) => `${photo.id}.${ext}`).find((f) => existsSync(join(FULL, f)));
+function fileFor(photo) {
+  const files = ['jpg', 'png', 'webp'].map((ext) => `${photo.id}.${ext}`).filter((f) => existsSync(join(FULL, f)));
+  if (files.length > 1) {
+    console.error(`Found several versions of one photo in photos/full: ${files.join(', ')}. Delete the outdated ones.`);
+    process.exit(1);
+  }
+  return files[0];
+}
 const pending = photos.filter((p) => !p.full && fileFor(p));
 
 if (pending.length === 0) {

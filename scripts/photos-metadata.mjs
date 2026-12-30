@@ -71,17 +71,23 @@ export function stripJpeg(data) {
   return Buffer.concat([data.subarray(0, 2), ...rotation, ...kept, Buffer.from([0xff, 0xd9])]);
 }
 
-const PNG_DROP = new Set(['eXIf', 'tEXt', 'zTXt', 'iTXt', 'tIME']);
+// Only what is needed to draw the picture (the last three are for animated PNGs). Apps can add
+// chunks of their own with private data, so anything not listed here is dropped.
+const PNG_KEEP = new Set([
+  'IHDR', 'PLTE', 'IDAT', 'IEND', 'tRNS', 'gAMA', 'cHRM', 'sRGB', 'iCCP', 'cICP', 'sBIT', 'mDCV', 'cLLI',
+  'acTL', 'fcTL', 'fdAT',
+]);
 
 export function stripPng(data) {
   if (data.toString('latin1', 1, 4) !== 'PNG') throw new Error('not a valid PNG');
   const kept = [data.subarray(0, 8)];
-  for (let pos = 8; pos < data.length; ) {
+  for (let pos = 8; pos + 12 <= data.length; ) {
     const end = pos + 12 + data.readUInt32BE(pos);
+    if (end > data.length) break;
     const type = data.toString('latin1', pos + 4, pos + 8);
-    if (!PNG_DROP.has(type)) kept.push(data.subarray(pos, end));
-    if (type === 'IEND') break;
+    if (PNG_KEEP.has(type)) kept.push(data.subarray(pos, end));
+    if (type === 'IEND') return Buffer.concat(kept);
     pos = end;
   }
-  return Buffer.concat(kept);
+  throw new Error('the PNG is damaged or incomplete');
 }

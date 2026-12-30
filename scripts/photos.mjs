@@ -89,6 +89,8 @@ try {
       const { stdout } = await run('swift', [join(here, 'photos-decode.swift'), join(SOURCE, file), ...args]);
       const dimensions = stdout.trim().split('\n');
       const [width, height] = (strip ? dimensions[0] : dimensions.at(-1)).split(' ').map(Number);
+      // A version left over from an original in another format must not be uploaded instead.
+      for (const other of ['jpg', 'png', 'webp']) rmSync(join(FULL, `${id}.${other}`), { force: true });
       if (strip) writeFileSync(full, strip(readFileSync(join(SOURCE, file))));
       else await run('cwebp', ['-quiet', '-lossless', '-z', '6', '-mt', '-metadata', 'icc', pngs.at(-1), '-o', full]);
       await Promise.all(
