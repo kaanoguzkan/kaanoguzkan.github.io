@@ -1,15 +1,15 @@
 // Turns the originals in /photos (git-ignored) into web versions for the /photos page.
-// Run with: npm run photos            (macOS; needs `brew install webp`)
+// Run with: npm run photos            (macOS; needs `brew install libavif webp`)
 //           npm run photos -- --force (rebuild photos that were already processed)
 //
 // Each original gets an entry in src/data/photos.json and becomes:
-// - public/assets/photos/<id>-<size>.webp: small copies that load fast, hosted with the site.
+// - public/assets/photos/<id>-<size>.avif: small copies that load fast, hosted with the site.
 // - photos/full/<id>.*: full resolution without quality loss. JPEG and PNG keep their exact
 //   pixels; other formats (HEIC, RAW, TIFF), which most browsers can't show, become lossless
 //   WebP. Publish these with `npm run photos:upload`.
 // Nothing is cropped, and all metadata except color profile and rotation (so also GPS) is dropped.
 // Then edit src/data/photos.json: write captions (also used as alt text) and reorder entries.
-// To remove a photo, delete its entry, its .webp files and its original
+// To remove a photo, delete its entry, its .avif files and its original
 // (and see photos-upload.mjs if it was uploaded).
 import { execFile } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -26,14 +26,16 @@ const SOURCE = resolve(here, '../photos');
 const FULL = join(SOURCE, 'full');
 const OUT = resolve(here, '../public/assets/photos');
 const MANIFEST = resolve(here, '../src/data/photos.json');
-// Longest side in px, and WebP quality. Sizes must match src/components/Photos.jsx.
-// Keep these small: GitHub Pages allows 1 GB per site. Full quality comes from photos/full.
-const QUALITY = { 1200: 90, 2400: 95 };
-const SIZES = Object.keys(QUALITY).map(Number);
+const SIZES = [1200, 2400]; // longest side in px; must match src/components/Photos.jsx
+// Keep the web copies small: GitHub Pages allows 1 GB per site. Full quality comes from
+// photos/full. With these settings a photo takes about 1.1 MB for both sizes and scores about 84
+// in SSIMULACRA2 (80 is very high quality). WebP needs about 30% more space for the same score.
+const AVIF = ['-q', '75', '-y', '420', '-d', '10', '-s', '6', '-a', 'tune=iq', '-j', '2', '--ignore-exif', '--ignore-xmp'];
 const TYPES = new Set([
   '.jpg', '.jpeg', '.png', '.heic', '.heif', '.tif', '.tiff', '.webp',
   '.dng', '.cr2', '.cr3', '.nef', '.arw', '.raf', '.orf', '.rw2',
 ]);
+const PARALLEL = 4; // photos processed at the same time
 const force = process.argv.includes('--force');
 
 const toId = (name) =>
@@ -63,6 +65,8 @@ const fullName = (id, ext) => `${id}.${STRIP[ext] ? ext.slice(1).replace('jpeg',
 
 const seen = new Map();
 const failed = [];
+const jobs = [];
+const added = new Map();
 const tmp = mkdtempSync(join(tmpdir(), 'photos-'));
 
 try {
@@ -77,9 +81,15 @@ try {
 
     const existing = photos.find((p) => p.id === id);
     const done =
-      SIZES.every((size) => existsSync(join(OUT, `${id}-${size}.webp`))) && existsSync(join(FULL, fullName(id, ext)));
-    if (existing && done && !force) continue;
+      SIZES.every((size) => existsSync(join(OUT, `${id}-${size}.avif`))) && existsSync(join(FULL, fullName(id, ext)));
+    if (!existing || !done || force) jobs.push({ file, ext, id, existing });
+  }
 
+  const queue = [...jobs];
+  const processNext = async () => {
+    const job = queue.shift();
+    if (!job) return;
+    const { file, ext, id, existing } = job;
     try {
       const strip = STRIP[ext];
       const full = join(FULL, fullName(id, ext));
@@ -94,25 +104,24 @@ try {
       if (strip) writeFileSync(full, strip(readFileSync(join(SOURCE, file))));
       else await run('cwebp', ['-quiet', '-lossless', '-z', '6', '-mt', '-metadata', 'icc', pngs.at(-1), '-o', full]);
       await Promise.all(
-        SIZES.map((size, i) =>
-          run('cwebp', [
-            '-quiet', '-q', String(QUALITY[size]), '-m', '6', '-sharp_yuv', '-metadata', 'icc',
-            pngs[i], '-o', join(OUT, `${id}-${size}.webp`),
-          ])
-        )
+        SIZES.map((size, i) => run('avifenc', [...AVIF, pngs[i], join(OUT, `${id}-${size}.avif`)]))
       );
       pngs.forEach((png) => rmSync(png));
 
       if (existing) {
         Object.assign(existing, { width, height });
         delete existing.full; // changed, so it has to be uploaded again
+      } else {
+        added.set(id, { id, width, height, caption: { en: '', tr: '', de: '' } });
       }
-      else photos.push({ id, width, height, caption: { en: '', tr: '', de: '' } });
       console.log(`${file} -> ${id} (${width}x${height})`);
     } catch (error) {
       failed.push(`${file}: ${(error.stderr || error.message).toString().trim().split('\n')[0]}`);
     }
-  }
+    await processNext();
+  };
+  await Promise.all(Array.from({ length: PARALLEL }, processNext));
+  for (const { id } of jobs) if (added.has(id)) photos.push(added.get(id)); // in file order
 } finally {
   rmSync(tmp, { recursive: true, force: true });
 }

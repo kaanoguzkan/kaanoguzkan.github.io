@@ -218,8 +218,8 @@ if (PHOTOS.length === 0) {
   test('photos: every image file is served, and the page has its own meta', async ({ request }) => {
     for (const { id } of PHOTOS) {
       for (const size of [1200, 2400]) {
-        const res = await request.get(`/assets/photos/${id}-${size}.webp`);
-        expect(res.headers()['content-type'], `${id}-${size}`).toContain('image/webp');
+        const res = await request.get(`/assets/photos/${id}-${size}.avif`);
+        expect(res.headers()['content-type'], `${id}-${size}`).toContain('image/avif');
       }
     }
     expect(await (await request.get('/photos/')).text()).toContain('<title>Photos | S. Kaan Oguzkan</title>');
@@ -247,7 +247,7 @@ if (PHOTOS.length === 0) {
       await thumbs.first().click();
       for (const photo of PHOTOS) {
         const img = page.locator('.photo-viewer-frame img').first();
-        await expect(img).toHaveAttribute('src', `/assets/photos/${photo.id}-2400.webp`);
+        await expect(img).toHaveAttribute('src', `/assets/photos/${photo.id}-2400.avif`);
         await expectWhole(img, photo, `viewer at ${width}px`);
         await page.keyboard.press('ArrowRight');
       }
@@ -264,7 +264,7 @@ if (PHOTOS.length === 0) {
 
     const viewer = page.getByRole('dialog');
     const count = viewer.locator('.photo-viewer-count');
-    await expect(viewer.locator('img').first()).toHaveAttribute('src', `/assets/photos/${PHOTOS[0].id}-2400.webp`);
+    await expect(viewer.locator('img').first()).toHaveAttribute('src', `/assets/photos/${PHOTOS[0].id}-2400.avif`);
     await expect(count).toHaveText(`1 / ${PHOTOS.length}`);
     await page.keyboard.press('ArrowLeft'); // wraps to the last photo
     await expect(count).toHaveText(`${PHOTOS.length} / ${PHOTOS.length}`);

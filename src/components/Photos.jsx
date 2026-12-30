@@ -9,7 +9,7 @@ import photos from '../data/photos.json';
 const SMALL = 1200;
 const LARGE = 2400;
 const RELEASES = 'https://github.com/kaanoguzkan/kaanoguzkan.github.io/releases/download';
-const src = (photo, size) => `/assets/photos/${photo.id}-${size}.webp`;
+const src = (photo, size) => `/assets/photos/${photo.id}-${size}.avif`;
 const fullSrc = (photo) => `${RELEASES}/${photo.full.release}/${photo.full.file}`;
 
 // Full-quality files are tens of MB, so phones and data-saver users load them on request only.
