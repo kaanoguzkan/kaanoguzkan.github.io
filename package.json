@@ -9,7 +9,9 @@
     "preview": "vite preview",
     "deploy": "vite build && gh-pages -d dist -b gh-pages",
     "test": "playwright test",
-    "og-image": "node scripts/og-image.mjs"
+    "og-image": "node scripts/og-image.mjs",
+    "photos": "node scripts/photos.mjs",
+    "photos:upload": "node scripts/photos-upload.mjs"
   },
   "dependencies": {
     "i18next": "^26.4.2",

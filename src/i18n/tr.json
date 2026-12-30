@@ -14,7 +14,8 @@
     "github": "GitHub",
     "resume": "Özgeçmiş",
     "blog": "Blog",
-    "home": "Ana Sayfa"
+    "home": "Ana Sayfa",
+    "photos": "Fotoğraflar"
   },
   "hero": {
     "name": "S. Kaan Oğuzkan",
@@ -543,6 +544,23 @@
         "v": "Araştırma fırsatlarına ve iş birliklerine."
       }
     ]
+  },
+  "photos": {
+    "title": "Fotoğraflar",
+    "subtitle": "Çektiğim fotoğraflardan bir seçki.",
+    "empty": "Henüz fotoğraf yok.",
+    "untitled": "Fotoğraf {{number}}",
+    "open": "Fotoğrafı aç: {{caption}}",
+    "viewer": "Fotoğraf görüntüleyici",
+    "full": {
+      "idle": "Tam kalite ({{size}} MB)",
+      "loading": "Tam kalite yükleniyor…",
+      "done": "Tam kalite",
+      "failed": "Tam kaliteyi yeniden dene"
+    },
+    "previous": "Önceki fotoğraf",
+    "next": "Sonraki fotoğraf",
+    "close": "Kapat"
   },
   "resumePage": {
     "title": "Özgeçmiş",

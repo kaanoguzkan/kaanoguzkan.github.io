@@ -14,7 +14,8 @@
     "github": "GitHub",
     "resume": "Resume",
     "blog": "Blog",
-    "home": "Home"
+    "home": "Home",
+    "photos": "Photos"
   },
   "hero": {
     "name": "S. Kaan Oguzkan",
@@ -543,6 +544,23 @@
         "v": "Research opportunities and collaborations."
       }
     ]
+  },
+  "photos": {
+    "title": "Photos",
+    "subtitle": "A selection of photos I've taken.",
+    "empty": "No photos here yet.",
+    "untitled": "Photo {{number}}",
+    "open": "Open photo: {{caption}}",
+    "viewer": "Photo viewer",
+    "full": {
+      "idle": "Full quality ({{size}} MB)",
+      "loading": "Loading full quality…",
+      "done": "Full quality",
+      "failed": "Retry full quality"
+    },
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "close": "Close"
   },
   "resumePage": {
     "title": "Resume",

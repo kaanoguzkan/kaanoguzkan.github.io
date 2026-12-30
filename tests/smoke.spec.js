@@ -1,6 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 
 const SLUGS = ['genie5', 'osguide', 'artifactum', 'nutriapp'];
+const PHOTOS = JSON.parse(readFileSync('src/data/photos.json', 'utf-8'));
 const SECTIONS = ['about', 'experience', 'academics', 'projects', 'skills', 'volunteering', 'contact'];
 
 // Keep tests deterministic and offline: stub every third-party request (GitHub API,
@@ -161,7 +163,7 @@ test.describe('static route pages (what crawlers see)', () => {
 
 test.describe('mobile layout', () => {
   test.use({ viewport: { width: 390, height: 844 } });
-  for (const path of ['/', '/projects/osguide/', '/resume/']) {
+  for (const path of ['/', '/projects/osguide/', '/resume/', '/photos/']) {
     test(`no horizontal overflow on ${path}`, async ({ page }) => {
       await page.goto(path);
       await page.locator('h1').first().waitFor();
@@ -174,6 +176,24 @@ test.describe('mobile layout', () => {
   }
 });
 
+for (const lang of ['en', 'tr', 'de']) {
+  test(`menu fits on one line or collapses (${lang})`, async ({ page }) => {
+    await setLang(page, lang);
+    await page.goto('/');
+    await page.locator('h1').first().waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [901, 1100, 1279, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      const { overflow, height } = await page.evaluate(() => ({
+        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        height: document.querySelector('.topbar').offsetHeight,
+      }));
+      expect(overflow, `overflow at ${width}px`).toBeLessThanOrEqual(0);
+      expect(height, `menu height at ${width}px`).toBeLessThan(80);
+    }
+  });
+}
+
 test('social preview image is referenced and served', async ({ request }) => {
   const html = await (await request.get('/')).text();
   const match = html.match(/<meta property="og:image" content="https:\/\/kaanoguzkan\.com(\/[^"]+)"/);
@@ -182,3 +202,123 @@ test('social preview image is referenced and served', async ({ request }) => {
   expect(res.status()).toBe(200);
   expect(res.headers()['content-type']).toContain('image/png');
 });
+
+// The gallery stays unlinked until `npm run photos` has added something to it.
+if (PHOTOS.length === 0) {
+  test('photos: page is empty and not linked', async ({ page, request }) => {
+    const errors = watchErrors(page);
+    await page.goto('/photos/');
+    await expect(page.locator('h1')).toContainText('Photos');
+    await expect(page.locator('.photo-grid')).toHaveCount(0);
+    await expect(page.locator('.topnav a[href="/photos"]')).toHaveCount(0);
+    expect(await (await request.get('/sitemap.xml')).text()).not.toContain('/photos/');
+    expect(errors).toEqual([]);
+  });
+} else {
+  test('photos: every image file is served, and the page has its own meta', async ({ request }) => {
+    for (const { id } of PHOTOS) {
+      for (const size of [1200, 2400]) {
+        const res = await request.get(`/assets/photos/${id}-${size}.webp`);
+        expect(res.headers()['content-type'], `${id}-${size}`).toContain('image/webp');
+      }
+    }
+    expect(await (await request.get('/photos/')).text()).toContain('<title>Photos | S. Kaan Oguzkan</title>');
+    expect(await (await request.get('/sitemap.xml')).text()).toContain('https://kaanoguzkan.com/photos/');
+  });
+
+  test('photos: nothing is cropped in the grid or the viewer', async ({ page }) => {
+    const expectWhole = async (img, photo, where) => {
+      const { ratio, fit, inside } = await img.evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        const inside = box.left >= 0 && box.right <= innerWidth && box.bottom <= innerHeight;
+        return { ratio: box.width / box.height, fit: getComputedStyle(el).objectFit, inside };
+      });
+      if (where.startsWith('viewer')) expect(inside, `${photo.id} ${where}: on screen`).toBe(true);
+      expect(fit, `${photo.id} ${where}`).toBe('contain');
+      const expected = photo.width / photo.height;
+      expect(Math.abs(ratio / expected - 1), `${photo.id} ${where}`).toBeLessThan(0.01);
+    };
+    for (const width of [390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/photos/');
+      const thumbs = page.locator('.photo-grid button');
+      await expect(thumbs).toHaveCount(PHOTOS.length);
+      for (const [i, photo] of PHOTOS.entries()) await expectWhole(thumbs.nth(i).locator('img'), photo, `grid at ${width}px`);
+      await thumbs.first().click();
+      for (const photo of PHOTOS) {
+        const img = page.locator('.photo-viewer-frame img').first();
+        await expect(img).toHaveAttribute('src', `/assets/photos/${photo.id}-2400.webp`);
+        await expectWhole(img, photo, `viewer at ${width}px`);
+        await page.keyboard.press('ArrowRight');
+      }
+    }
+  });
+
+  test('photos: viewer opens, moves with the arrow keys and restores focus', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto('/');
+    await page.locator('.topnav a[href="/photos"]').click();
+    const thumbs = page.locator('.photo-grid button');
+    await expect(thumbs).toHaveCount(PHOTOS.length);
+    await thumbs.first().click();
+
+    const viewer = page.getByRole('dialog');
+    const count = viewer.locator('.photo-viewer-count');
+    await expect(viewer.locator('img').first()).toHaveAttribute('src', `/assets/photos/${PHOTOS[0].id}-2400.webp`);
+    await expect(count).toHaveText(`1 / ${PHOTOS.length}`);
+    await page.keyboard.press('ArrowLeft'); // wraps to the last photo
+    await expect(count).toHaveText(`${PHOTOS.length} / ${PHOTOS.length}`);
+    await page.keyboard.press('ArrowRight');
+    await expect(count).toHaveText(`1 / ${PHOTOS.length}`);
+    await page.keyboard.press('Control+k'); // must not open the palette behind the viewer
+    await expect(page.locator('.palette')).toHaveCount(0);
+
+    await page.keyboard.press('Escape');
+    await expect(viewer).toHaveCount(0);
+    await expect(thumbs.first()).toBeFocused();
+    expect(errors).toEqual([]);
+  });
+}
+
+const FULL_INDEX = PHOTOS.findIndex((p) => p.full);
+if (FULL_INDEX !== -1) {
+  for (const lang of ['en', 'tr', 'de']) {
+    test(`photos: viewer controls fit in two rows on phones (${lang})`, async ({ page }) => {
+      await setLang(page, lang);
+      await page.setViewportSize({ width: 375, height: 700 });
+      await page.goto('/photos/');
+      await page.locator('.photo-grid button').nth(FULL_INDEX).click();
+      await expect(page.locator('.photo-viewer-load')).toBeVisible();
+      const tops = await page.locator('.photo-viewer-bar button').evaluateAll((els) => els.map((el) => el.getBoundingClientRect().top));
+      expect(new Set(tops.map(Math.round)).size).toBe(2);
+    });
+  }
+
+  const { release, file } = PHOTOS[FULL_INDEX].full;
+  const url = `https://github.com/kaanoguzkan/kaanoguzkan.github.io/releases/download/${release}/${file}`;
+
+  test('photos: full quality loads by itself on desktop', async ({ page }) => {
+    const errors = watchErrors(page); // also catches the CSP blocking the release host
+    await page.goto('/photos/');
+    await page.locator('.photo-grid button').nth(FULL_INDEX).click();
+    await expect(page.locator('.photo-viewer-full.is-loaded')).toHaveAttribute('src', url);
+    await expect(page.locator('.photo-viewer-status')).toHaveText('Full quality');
+    expect(errors).toEqual([]);
+  });
+
+  test('photos: full quality waits for a tap on phones, and a failure keeps the photo', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    let requests = 0;
+    await page.route(url, (route) => { requests++; return route.abort(); });
+    await page.goto('/photos/');
+    await page.locator('.photo-grid button').nth(FULL_INDEX).click();
+    const button = page.locator('.photo-viewer-load');
+    await expect(button).toContainText('Full quality (');
+    await page.waitForTimeout(900); // longer than the automatic load delay on desktop
+    expect(requests).toBe(0);
+    await button.click();
+    await expect(button).toHaveText('Retry full quality');
+    expect(requests).toBe(1);
+    await expect(page.locator('.photo-viewer-frame img')).toHaveCount(1);
+  });
+}

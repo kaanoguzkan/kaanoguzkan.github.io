@@ -20,6 +20,7 @@ const ProjectModal = lazy(() => import('./components/ProjectModal'));
 const BackToTop = lazy(() => import('./components/BackToTop'));
 const CaseStudy = lazy(() => import('./components/CaseStudy'));
 const ResumePage = lazy(() => import('./components/ResumePage'));
+const Photos = lazy(() => import('./components/Photos'));
 const CommandPalette = lazy(() => import('./components/CommandPalette'));
 
 function HomePage() {
@@ -60,6 +61,7 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/projects/:slug" element={<CaseStudy />} />
           <Route path="/resume" element={<ResumePage />} />
+          <Route path="/photos" element={<Photos />} />
           {/* Blog disabled. To re-enable: lazy-import ./components/BlogList and BlogPost and add /blog and /blog/:slug routes */}
         </Routes>
       </Suspense>

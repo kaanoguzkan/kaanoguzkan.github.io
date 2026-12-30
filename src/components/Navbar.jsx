@@ -6,6 +6,7 @@ import { useResume } from '../context/ResumeContext';
 import { useTheme } from '../context/ThemeContext';
 import LanguageSwitcher from './LanguageSwitcher';
 import { requestOpenPalette } from '../utils/palette';
+import photos from '../data/photos.json';
 
 const SunIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -104,6 +105,15 @@ function Navbar() {
             ) : (
               <Link to="/" className="topnav-link" onClick={handleLinkClick}>
                 {t('nav.home')}
+              </Link>
+            )}
+            {photos.length > 0 && (
+              <Link
+                to="/photos"
+                className={`topnav-link${location.pathname.startsWith('/photos') ? ' is-active' : ''}`}
+                onClick={handleLinkClick}
+              >
+                {t('nav.photos')}
               </Link>
             )}
             <div className="topnav-tools">

@@ -2661,7 +2661,12 @@ body ::selection { background: var(--accent); color: var(--bg); }
 .topbar .hamburger.active span:nth-child(2) { opacity: 0; }
 .topbar .hamburger.active span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
 
-@media (max-width: 900px) {
+/* The full menu needs about 1255px in the longest language (Turkish) at the tighter gap. */
+@media (max-width: 1360px) {
+    .topnav { gap: 20px; }
+    .topnav-link, .brand { white-space: nowrap; }
+}
+@media (max-width: 1279px) {
     .topbar .hamburger { display: flex; order: 3; }
     .topnav {
         position: absolute;
@@ -4104,3 +4109,137 @@ nav#navbar { display: none; }
 }
 .cs-advisor:last-child { border-bottom: 1px solid var(--rule); }
 .cs-advisor-aff { font-family: var(--body); font-size: 14px; color: var(--ink-3); }
+
+/* ===========================
+   Editorial — Photo gallery
+   =========================== */
+/* Justified rows: each photo grows in proportion to its aspect ratio, so every photo in a
+   row ends up the same height without cropping. */
+.photo-grid {
+    --row: 280px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+}
+.photo-grid li {
+    /* x100 because a row whose grow factors add up to less than 1 doesn't fill its width */
+    flex: calc(var(--ratio) * 100) 1 calc(var(--ratio) * var(--row));
+    aspect-ratio: var(--ratio);
+    min-width: 0;
+}
+/* Takes up the spare width in the last row so its photos don't stretch. */
+.photo-grid::after { content: ''; flex: 100000 1 0; }
+.photo-grid button {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    background: var(--bg-2);
+    cursor: zoom-in;
+    overflow: hidden;
+}
+.photo-grid button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.photo-grid img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* never crop */
+    transition: opacity 0.2s;
+}
+.photo-grid button:hover img { opacity: 0.88; }
+@media (max-width: 720px) {
+    .photo-grid { --row: 200px; gap: 8px; }
+}
+@media (min-width: 721px) {
+    /* Keeps a photo that is alone in its row from filling the whole screen. */
+    .photo-grid li { max-width: calc(var(--ratio) * var(--row) * 1.6); }
+}
+
+/* Viewer stays dark in both themes so the photo is the brightest thing on screen. */
+.photo-viewer {
+    width: 100vw;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: #0f0e0b;
+    color: #f0ece2;
+}
+.photo-viewer[open] { display: flex; flex-direction: column; }
+.photo-viewer-stage {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 24px 0;
+    cursor: zoom-out;
+    container-type: size;
+}
+.photo-viewer-frame {
+    position: relative;
+    flex: none;
+    /* Largest size that fits the stage whole, never above the file's own width. Known before
+       the file loads, so the thumbnail in the background shows right away. */
+    width: min(100cqw, 100cqh * var(--ratio), var(--natural));
+    aspect-ratio: var(--ratio);
+    background: center / contain no-repeat;
+    cursor: default;
+}
+.photo-viewer-frame img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* never crop */
+}
+.photo-viewer-full { opacity: 0; transition: opacity 0.3s; }
+.photo-viewer-full.is-loaded { opacity: 1; }
+.photo-viewer-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px;
+}
+.photo-viewer-caption { flex: 1; min-width: 0; margin: 0; font-size: 15px; line-height: 1.4; color: inherit; }
+.photo-viewer-count, .photo-viewer-status { color: #a8a294; white-space: nowrap; }
+.photo-viewer-bar button {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(240, 236, 226, 0.25);
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+.photo-viewer-bar .photo-viewer-load {
+    width: auto;
+    padding: 0 16px;
+    border-radius: 999px;
+    font-size: 11px;
+    color: inherit;
+    white-space: nowrap;
+}
+.photo-viewer-bar button:hover { border-color: #f0ece2; }
+.photo-viewer-bar button:focus-visible { outline: 2px solid #f0ece2; outline-offset: 2px; }
+@media (max-width: 720px) {
+    .photo-viewer-stage { padding: 12px 12px 0; }
+    .photo-viewer-bar { padding: 12px; gap: 8px; flex-wrap: wrap; }
+    /* Two rows: caption and close, then counter, full quality and arrows. */
+    .photo-viewer-caption { order: -3; flex: 1 1 calc(100% - 52px); }
+    .photo-viewer-close { order: -2; }
+    .photo-viewer-count { order: -1; margin-right: auto; }
+    .photo-viewer-bar .photo-viewer-load { flex: 0 1 auto; padding: 0 12px; letter-spacing: 0.02em; white-space: normal; }
+}

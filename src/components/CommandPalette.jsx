@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { useResume } from '../context/ResumeContext';
 import { useTheme } from '../context/ThemeContext';
 import { OPEN_PALETTE_EVENT, consumePendingOpen } from '../utils/palette';
+import photos from '../data/photos.json';
 
 const SECTIONS = [
   ['about', 'nav.about'],
@@ -76,6 +77,9 @@ function CommandPalette() {
     SECTIONS.forEach(([id, key]) =>
       list.push({ id: `nav-${id}`, group: 'navigate', label: t(key), run: go(`#${id}`) })
     );
+    if (photos.length > 0) {
+      list.push({ id: 'nav-photos', group: 'navigate', label: t('nav.photos'), keywords: 'gallery galeri galerie', run: () => navigate('/photos') });
+    }
 
     if (Array.isArray(projects)) {
       projects

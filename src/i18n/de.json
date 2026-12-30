@@ -14,7 +14,8 @@
     "github": "GitHub",
     "resume": "Lebenslauf",
     "blog": "Blog",
-    "home": "Startseite"
+    "home": "Startseite",
+    "photos": "Fotos"
   },
   "hero": {
     "name": "S. Kaan Oğuzkan",
@@ -543,6 +544,23 @@
         "v": "Forschungsmöglichkeiten und Kooperationen."
       }
     ]
+  },
+  "photos": {
+    "title": "Fotos",
+    "subtitle": "Eine Auswahl meiner Fotos.",
+    "empty": "Noch keine Fotos vorhanden.",
+    "untitled": "Foto {{number}}",
+    "open": "Foto öffnen: {{caption}}",
+    "viewer": "Fotoansicht",
+    "full": {
+      "idle": "Volle Qualität ({{size}} MB)",
+      "loading": "Volle Qualität lädt…",
+      "done": "Volle Qualität",
+      "failed": "Volle Qualität erneut laden"
+    },
+    "previous": "Vorheriges Foto",
+    "next": "Nächstes Foto",
+    "close": "Schließen"
   },
   "resumePage": {
     "title": "Lebenslauf",

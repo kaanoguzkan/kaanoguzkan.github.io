@@ -6,3 +6,5 @@ dist
 resume/build/
 test-results/
 playwright-report/
+# Photo originals (large, may contain GPS data); web versions live in public/assets/photos
+/photos/

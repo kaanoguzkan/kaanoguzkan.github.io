@@ -35,6 +35,13 @@ function staticRoutes() {
           description: en.resumePage.subtitle,
         },
       ];
+      if (JSON.parse(readFileSync('src/data/photos.json', 'utf-8')).length > 0) {
+        routes.push({
+          path: '/photos/',
+          title: `${en.photos.title} | S. Kaan Oguzkan`,
+          description: en.photos.subtitle,
+        });
+      }
 
       const template = readFileSync(join(outDir, 'index.html'), 'utf-8');
       const swap = (html, pattern, replacement) => {
